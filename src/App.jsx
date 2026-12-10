@@ -31,7 +31,7 @@ import {
 
 // --- GOOGLE SHEETS APPS SCRIPT ENDPOINT ---
 // Paste your deployed Google Apps Script Web App URL below (or configure it live in the UI):
-const DEFAULT_SHEETS_WEBAPP_URL = '';
+const DEFAULT_SHEETS_WEBAPP_URL = 'https://script.google.com/a/macros/mranti.my/s/AKfycbxRDbIpfSBfabZF4NFOVgzsyBkRc2p8TC6jKXFOwmQvPwGqZwQA86BqtX-ZCFgE3vg/exec';
 
 // --- SISTEM PLAYBOOK ROLES & GOVERNANCE ---
 const USERS = [
