@@ -6,8 +6,6 @@ import {
   Search,
   DollarSign,
   CheckCircle2,
-  Clock,
-  AlertCircle,
   Lock,
   Unlock,
   Trash2,
@@ -15,21 +13,16 @@ import {
   ChevronLeft,
   UserCheck,
   ShieldCheck,
-  Briefcase,
-  Layers,
   Receipt,
   PieChart,
   TrendingUp,
   X,
   Download,
-  Flag,
   Target,
-  Building2,
   FlaskConical,
   Scale,
-  ArrowRight,
   FileCheck2,
-  Sparkles,
+  Coins,
 } from 'lucide-react';
 
 // --- SISTEM PLAYBOOK ROLES & GOVERNANCE ---
@@ -147,6 +140,14 @@ const FUNDING_SOURCES = [
   'R&D / TTO Transfer',
 ];
 
+const REVENUE_STREAMS = [
+  'Anchor Off-Take / Procurement',
+  'Commercial Licensing & Royalties',
+  'Pilot Service & SaaS Fees',
+  'Export / B2B Sales',
+  'IP Spin-Off / Joint Venture',
+];
+
 const INITIAL_MISSIONS = [
   {
     id: 'm1',
@@ -184,6 +185,8 @@ const INITIAL_MISSIONS = [
         progress: 75,
         estimatedCost: 480000,
         actualCost: 415000,
+        targetRevenue: 650000,
+        actualRevenue: 520000,
         evidenceVerified: true,
       },
       {
@@ -195,6 +198,8 @@ const INITIAL_MISSIONS = [
         progress: 60,
         estimatedCost: 620000,
         actualCost: 540000,
+        targetRevenue: 900000,
+        actualRevenue: 410000,
         evidenceVerified: false,
       },
       {
@@ -206,6 +211,8 @@ const INITIAL_MISSIONS = [
         progress: 82,
         estimatedCost: 550000,
         actualCost: 495000,
+        targetRevenue: 850000,
+        actualRevenue: 780000,
         evidenceVerified: true,
       },
       {
@@ -217,6 +224,8 @@ const INITIAL_MISSIONS = [
         progress: 50,
         estimatedCost: 420000,
         actualCost: 310000,
+        targetRevenue: 500000,
+        actualRevenue: 240000,
         evidenceVerified: false,
       },
       {
@@ -228,6 +237,8 @@ const INITIAL_MISSIONS = [
         progress: 68,
         estimatedCost: 430000,
         actualCost: 365000,
+        targetRevenue: 600000,
+        actualRevenue: 465000,
         evidenceVerified: true,
       },
     ],
@@ -238,6 +249,13 @@ const INITIAL_MISSIONS = [
       { id: 'c4', podId: 'pod3', title: 'Wearable Telemetry & Clinical Dashboard', source: 'Anchor Co-Investment', amount: 495000, date: '2026-06-18' },
       { id: 'c5', podId: 'pod4', title: 'Primary Care Triage Integration', source: 'Ministry Allocation', amount: 310000, date: '2026-07-08' },
       { id: 'c6', podId: 'pod5', title: 'Home Care Dispatch & Sensor Trial', source: 'Sandbox & Regulatory', amount: 365000, date: '2026-08-01' },
+    ],
+    revenues: [
+      { id: 'r1', podId: 'pod1', title: 'KPJ Corporate Wellness Screening Package', stream: 'Anchor Off-Take / Procurement', amount: 520000, date: '2026-06-15' },
+      { id: 'r2', podId: 'pod2', title: 'Preventive Genetic Panel Subscriptions', stream: 'Pilot Service & SaaS Fees', amount: 410000, date: '2026-07-10' },
+      { id: 'r3', podId: 'pod3', title: 'Sunway Post-Discharge Telemetry Contract', stream: 'Anchor Off-Take / Procurement', amount: 780000, date: '2026-07-28' },
+      { id: 'r4', podId: 'pod4', title: 'GP Clinic Risk Triage Licensing', stream: 'Commercial Licensing & Royalties', amount: 240000, date: '2026-08-12' },
+      { id: 'r5', podId: 'pod5', title: 'Managed Home Nursing & Sensor Subscriptions', stream: 'Pilot Service & SaaS Fees', amount: 465000, date: '2026-08-25' },
     ],
   },
   {
@@ -274,6 +292,8 @@ const INITIAL_MISSIONS = [
         progress: 40,
         estimatedCost: 900000,
         actualCost: 340000,
+        targetRevenue: 1200000,
+        actualRevenue: 280000,
         evidenceVerified: false,
       },
       {
@@ -285,6 +305,8 @@ const INITIAL_MISSIONS = [
         progress: 30,
         estimatedCost: 900000,
         actualCost: 210000,
+        targetRevenue: 1100000,
+        actualRevenue: 195000,
         evidenceVerified: false,
       },
     ],
@@ -292,6 +314,10 @@ const INITIAL_MISSIONS = [
       { id: 'c201', podId: 'pod201', title: 'BVLOS Sandbox Flight Permits & Airspace', source: 'Sandbox & Regulatory', amount: 140000, date: '2026-04-15' },
       { id: 'c202', podId: 'pod201', title: 'Heavy-Lift Agras Drone Fleet Lease', source: 'Anchor Co-Investment', amount: 200000, date: '2026-05-03' },
       { id: 'c203', podId: 'pod202', title: 'Satellite Polygon Mapping Engine', source: 'MRANTI Mission Grant', amount: 210000, date: '2026-05-22' },
+    ],
+    revenues: [
+      { id: 'r201', podId: 'pod201', title: 'Estate Hectare Spraying Pilot Retainer', stream: 'Pilot Service & SaaS Fees', amount: 280000, date: '2026-06-10' },
+      { id: 'r202', podId: 'pod202', title: 'Mill Traceability API Onboarding Fee', stream: 'Commercial Licensing & Royalties', amount: 195000, date: '2026-06-28' },
     ],
   },
   {
@@ -332,6 +358,8 @@ const INITIAL_MISSIONS = [
         progress: 100,
         estimatedCost: 850000,
         actualCost: 820000,
+        targetRevenue: 1400000,
+        actualRevenue: 1580000,
         evidenceVerified: true,
       },
       {
@@ -343,6 +371,8 @@ const INITIAL_MISSIONS = [
         progress: 100,
         estimatedCost: 600000,
         actualCost: 590000,
+        targetRevenue: 1100000,
+        actualRevenue: 1240000,
         evidenceVerified: true,
       },
     ],
@@ -350,6 +380,10 @@ const INITIAL_MISSIONS = [
       { id: 'c301', podId: 'pod301', title: 'Bidirectional Inverter Hardware', source: 'Anchor Co-Investment', amount: 520000, date: '2025-06-10' },
       { id: 'c302', podId: 'pod301', title: 'Energy Commission Sandbox Exemption', source: 'Sandbox & Regulatory', amount: 300000, date: '2025-07-14' },
       { id: 'c303', podId: 'pod302', title: 'Battery Cell Grading & BMS Integration', source: 'MRANTI Mission Grant', amount: 590000, date: '2025-08-29' },
+    ],
+    revenues: [
+      { id: 'r301', podId: 'pod301', title: 'TNB Ancillary Grid Services Off-Take', stream: 'Anchor Off-Take / Procurement', amount: 1580000, date: '2025-12-05' },
+      { id: 'r302', podId: 'pod302', title: 'Industrial Estate BESS Unit Sales (3 Parks)', stream: 'Export / B2B Sales', amount: 1240000, date: '2026-01-15' },
     ],
   },
 ];
@@ -385,7 +419,7 @@ export default function App() {
     [missions, selectedMissionId]
   );
 
-  // Portfolio-wide SISTEM metrics
+  // Portfolio-wide SISTEM metrics (including Pod Revenue)
   const portfolioStats = useMemo(() => {
     const total = missions.length;
     const nmiCount = missions.filter((m) => m.track === 'NMI').length;
@@ -410,6 +444,16 @@ export default function App() {
           .reduce((cSum, c) => cSum + c.amount, 0),
       0
     );
+    const totalTargetRevenue = missions.reduce(
+      (sum, m) =>
+        sum + m.pods.reduce((pSum, p) => pSum + (Number(p.targetRevenue) || 0), 0),
+      0
+    );
+    const totalActualRevenue = missions.reduce(
+      (sum, m) =>
+        sum + m.revenues.reduce((rSum, r) => rSum + (Number(r.amount) || 0), 0),
+      0
+    );
     return {
       total,
       nmiCount,
@@ -421,6 +465,8 @@ export default function App() {
       totalBudget,
       totalActualCost,
       anchorCoInvest,
+      totalTargetRevenue,
+      totalActualRevenue,
     };
   }, [missions]);
 
@@ -456,6 +502,7 @@ export default function App() {
       gateLog: [],
       pods: [],
       costs: [],
+      revenues: [],
     };
     setMissions([newMission, ...missions]);
     setIsNewMissionModalOpen(false);
@@ -530,6 +577,7 @@ export default function App() {
           code: `POD-0${m.pods.length + 1}`,
           ...podData,
           actualCost: 0,
+          actualRevenue: 0,
           evidenceVerified: false,
         };
         return { ...m, pods: [...m.pods, newPod] };
@@ -557,6 +605,7 @@ export default function App() {
           ...m,
           pods: m.pods.filter((p) => p.id !== podId),
           costs: m.costs.map((c) => (c.podId === podId ? { ...c, podId: '' } : c)),
+          revenues: m.revenues.map((r) => (r.podId === podId ? { ...r, podId: '' } : r)),
         };
       })
     );
@@ -608,6 +657,58 @@ export default function App() {
     );
   };
 
+  const handleAddRevenue = (missionId, revData) => {
+    setMissions((prev) =>
+      prev.map((m) => {
+        if (m.id !== missionId) return m;
+        const newRev = {
+          id: `rev-${Date.now()}`,
+          ...revData,
+        };
+        const updatedPods = revData.podId
+          ? m.pods.map((p) =>
+              p.id === revData.podId
+                ? { ...p, actualRevenue: (Number(p.actualRevenue) || 0) + revData.amount }
+                : p
+            )
+          : m.pods;
+        return {
+          ...m,
+          pods: updatedPods,
+          revenues: [newRev, ...m.revenues],
+        };
+      })
+    );
+  };
+
+  const handleDeleteRevenue = (missionId, revId) => {
+    setMissions((prev) =>
+      prev.map((m) => {
+        if (m.id !== missionId) return m;
+        const target = m.revenues.find((r) => r.id === revId);
+        const updatedPods =
+          target && target.podId
+            ? m.pods.map((p) =>
+                p.id === target.podId
+                  ? {
+                      ...p,
+                      actualRevenue: Math.max(
+                        0,
+                        (Number(p.actualRevenue) || 0) - target.amount
+                      ),
+                    }
+                  : p
+              )
+            : m.pods;
+        return {
+          ...m,
+          pods: updatedPods,
+          revenues: m.revenues.filter((r) => r.id !== revId),
+        };
+      })
+    );
+  };
+
   const handleUpdateMetricProgress = (missionId, val) => {
     setMissions((prev) =>
       prev.map((m) => (m.id === missionId ? { ...m, currentMetricProgress: val } : m))
@@ -619,7 +720,6 @@ export default function App() {
       {/* TOP NAVIGATION BAR */}
       <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Brand */}
           <div className="flex items-center gap-3">
             <div className="bg-indigo-600 p-2 rounded-lg shadow-inner flex items-center justify-center">
               <Target className="w-5 h-5 text-white" />
@@ -634,19 +734,18 @@ export default function App() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 hidden sm:block">
-                Mission-Driven Initiatives · Stage-Gate (SG1–SG6) & Pod Tracker
+                Mission-Driven Initiatives · Stage-Gate (SG1–SG6), Pod & Revenue Tracker
               </p>
             </div>
           </div>
 
-          {/* Center Nav */}
           <nav className="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700">
             <button
               onClick={() => {
                 setActiveTab('dashboard');
                 setSelectedMissionId(null);
               }}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
                 activeTab === 'dashboard' && !selectedMission
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-300 hover:text-white'
@@ -660,7 +759,7 @@ export default function App() {
                 setActiveTab('missions');
                 setSelectedMissionId(null);
               }}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
                 activeTab === 'missions' || selectedMission
                   ? 'bg-indigo-600 text-white shadow-sm'
                   : 'text-slate-300 hover:text-white'
@@ -674,7 +773,6 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Governance Role Switcher */}
           <div className="flex items-center gap-3">
             <div className="hidden md:flex flex-col items-end">
               <div className="flex items-center gap-1.5">
@@ -728,6 +826,8 @@ export default function App() {
             onDeletePod={(podId) => handleDeletePod(selectedMission.id, podId)}
             onAddCost={(data) => handleAddCost(selectedMission.id, data)}
             onDeleteCost={(costId) => handleDeleteCost(selectedMission.id, costId)}
+            onAddRevenue={(data) => handleAddRevenue(selectedMission.id, data)}
+            onDeleteRevenue={(revId) => handleDeleteRevenue(selectedMission.id, revId)}
             onUpdateMetricProgress={(val) =>
               handleUpdateMetricProgress(selectedMission.id, val)
             }
@@ -759,7 +859,6 @@ export default function App() {
         )}
       </main>
 
-      {/* ACTIVATE NEW MISSION MODAL */}
       {isNewMissionModalOpen && (
         <NewMissionModal
           onClose={() => setIsNewMissionModalOpen(false)}
@@ -783,10 +882,10 @@ function MissionControlDashboard({
     stats.totalActualCost > 0
       ? Math.round((stats.anchorCoInvest / stats.totalActualCost) * 100)
       : 0;
+  const netPortfolioMargin = stats.totalActualRevenue - stats.totalActualCost;
 
   return (
     <div className="space-y-8">
-      {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
@@ -805,8 +904,8 @@ function MissionControlDashboard({
         </button>
       </div>
 
-      {/* Top KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* Top KPI Cards (5 cards including Commercial Pod Revenue) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -822,12 +921,12 @@ function MissionControlDashboard({
               ({stats.nmiCount} NMI · {stats.imiCount} IMI)
             </span>
           </div>
-          <div className="mt-3 flex items-center gap-2 text-xs text-slate-600">
+          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-600">
             <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">
-              {stats.inSandbox} in Sandbox (S5)
+              {stats.inSandbox} S5 Pods
             </span>
             <span className="px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-medium">
-              {stats.closedCount} Scaled/Closed
+              {stats.closedCount} Closed
             </span>
           </div>
         </div>
@@ -835,7 +934,7 @@ function MissionControlDashboard({
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Delivery Pods & Evidence
+              Delivery Pods
             </span>
             <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
               <FlaskConical className="w-4 h-4" />
@@ -844,7 +943,7 @@ function MissionControlDashboard({
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-3xl font-bold text-slate-900">{stats.totalPods}</span>
             <span className="text-xs font-medium text-emerald-600">
-              {stats.verifiedPods} Verified Evidence
+              {stats.verifiedPods} Verified
             </span>
           </div>
           <div className="mt-3 w-full bg-slate-100 rounded-full h-1.5">
@@ -864,38 +963,65 @@ function MissionControlDashboard({
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Mission Commitment Pool
+              Budget & Spend
             </span>
             <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-3">
-            <span className="text-2xl font-bold text-slate-900">
-              {formatCurrency(stats.totalBudget)}
+            <span className="text-xl font-bold text-slate-900">
+              {formatCurrency(stats.totalActualCost)}
             </span>
           </div>
           <p className="mt-2 text-xs text-slate-500">
-            Disbursed: <span className="font-semibold text-slate-700">{formatCurrency(stats.totalActualCost)}</span>
+            Pool: <span className="font-semibold text-slate-700">{formatCurrency(stats.totalBudget)}</span>
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Anchor Co-Investment
+              Anchor Co-Invest
             </span>
             <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
               <Scale className="w-4 h-4" />
             </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-slate-900">
+          <div className="mt-3">
+            <span className="text-xl font-bold text-slate-900">
               {formatCurrency(stats.anchorCoInvest)}
             </span>
           </div>
           <p className="mt-2 text-xs text-amber-700 font-medium">
-            {coInvestRatio}% private sector risk-sharing match
+            {coInvestRatio}% private match
+          </p>
+        </div>
+
+        <div className="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm bg-gradient-to-br from-white to-emerald-50/40">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              Pod Revenue
+            </span>
+            <div className="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
+              <TrendingUp className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="mt-3">
+            <span className="text-xl font-bold text-emerald-700">
+              {formatCurrency(stats.totalActualRevenue)}
+            </span>
+          </div>
+          <p className="mt-2 text-xs font-medium text-slate-600">
+            Net Return:{' '}
+            <span
+              className={
+                netPortfolioMargin >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'
+              }
+            >
+              {netPortfolioMargin >= 0 ? '+' : ''}
+              {formatCurrency(netPortfolioMargin)}
+            </span>
           </p>
         </div>
       </div>
@@ -908,7 +1034,7 @@ function MissionControlDashboard({
               SISTEM 6-Stage & Gate Pipeline (SG1 → SG6)
             </h2>
             <p className="text-xs text-slate-500">
-              Every gate can say no. Click any mission below to inspect its gate decisions, pods, and cost ledger.
+              Every gate can say no. Click any mission below to inspect its gate decisions, pods, revenue, and cost ledger.
             </p>
           </div>
         </div>
@@ -944,14 +1070,13 @@ function MissionControlDashboard({
       {/* Mission Portfolio Scorecards */}
       <div className="space-y-4">
         <h2 className="text-base font-bold text-slate-900">
-          Mission Portfolio & Headline Metric Progress
+          Mission Portfolio, Headline Metrics & Commercial Revenue
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {missions.map((mission) => {
             const stageObj = getStageInfo(mission.stage);
             const spent = mission.costs.reduce((sum, c) => sum + c.amount, 0);
-            const spendPct =
-              mission.budget > 0 ? Math.min(100, Math.round((spent / mission.budget) * 100)) : 0;
+            const earned = mission.revenues.reduce((sum, r) => sum + r.amount, 0);
 
             return (
               <div
@@ -1012,13 +1137,19 @@ function MissionControlDashboard({
 
                 <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                   <div>
-                    <span className="text-slate-400 block">Pods & Spend</span>
+                    <span className="text-slate-400 block">
+                      {mission.pods.length} Pods · Spend vs Revenue
+                    </span>
                     <span className="font-bold text-slate-800">
-                      {mission.pods.length} Pods · {formatCurrency(spent)} ({spendPct}%)
+                      {formatCurrency(spent)}
+                    </span>{' '}
+                    <span className="text-slate-400">/</span>{' '}
+                    <span className="font-bold text-emerald-600">
+                      {formatCurrency(earned)} Rev
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 font-semibold text-indigo-600">
-                    Open Workspace <ChevronRight className="w-4 h-4" />
+                    Open <ChevronRight className="w-4 h-4" />
                   </span>
                 </div>
               </div>
@@ -1052,7 +1183,7 @@ function MissionDirectoryView({
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Missions & Delivery Pods</h1>
           <p className="text-sm text-slate-500 mt-1">
-            Key in new missions, advance through SG1–SG6 gates, manage pilot pods, and close institutionalised missions.
+            Key in new missions, advance through SG1–SG6 gates, manage pilot pods & commercial revenue, and close institutionalised missions.
           </p>
         </div>
         <button
@@ -1109,7 +1240,7 @@ function MissionDirectoryView({
                 <th className="py-3.5 px-4">Owner & Anchor</th>
                 <th className="py-3.5 px-4">SISTEM Stage / Gate</th>
                 <th className="py-3.5 px-4">Pods</th>
-                <th className="py-3.5 px-4">Budget vs Spend</th>
+                <th className="py-3.5 px-4">Cost vs Pod Revenue</th>
                 <th className="py-3.5 px-4 text-right">Action</th>
               </tr>
             </thead>
@@ -1124,6 +1255,7 @@ function MissionDirectoryView({
                 missions.map((mission) => {
                   const stageObj = getStageInfo(mission.stage);
                   const spent = mission.costs.reduce((s, c) => s + c.amount, 0);
+                  const earned = mission.revenues.reduce((s, r) => s + r.amount, 0);
                   return (
                     <tr
                       key={mission.id}
@@ -1170,8 +1302,14 @@ function MissionDirectoryView({
                         </span>
                       </td>
                       <td className="py-4 px-4 text-xs">
-                        <p className="font-bold text-slate-900">{formatCurrency(spent)}</p>
-                        <p className="text-slate-400">of {formatCurrency(mission.budget)}</p>
+                        <p className="font-bold text-slate-900">
+                          {formatCurrency(spent)}{' '}
+                          <span className="font-normal text-slate-400">spend</span>
+                        </p>
+                        <p className="font-bold text-emerald-600">
+                          {formatCurrency(earned)}{' '}
+                          <span className="font-normal text-slate-400">revenue</span>
+                        </p>
                       </td>
                       <td
                         className="py-4 px-4 text-right"
@@ -1208,7 +1346,7 @@ function MissionDirectoryView({
 }
 
 // ============================================================================
-// 3. MISSION WORKSPACE (STAGE-GATES, PODS, CO-INVESTMENT & REPORTING)
+// 3. MISSION WORKSPACE (STAGE-GATES, PODS, REVENUE, COSTS & REPORTING)
 // ============================================================================
 function MissionDetailView({
   mission,
@@ -1224,6 +1362,8 @@ function MissionDetailView({
   onDeletePod,
   onAddCost,
   onDeleteCost,
+  onAddRevenue,
+  onDeleteRevenue,
   onUpdateMetricProgress,
 }) {
   const [subTab, setSubTab] = useState('pods');
@@ -1234,12 +1374,19 @@ function MissionDetailView({
   const [podName, setPodName] = useState('');
   const [podHypothesis, setPodHypothesis] = useState('');
   const [podEstCost, setPodEstCost] = useState('');
+  const [podTargetRev, setPodTargetRev] = useState('');
 
   // Cost form state
   const [costTitle, setCostTitle] = useState('');
   const [costSource, setCostSource] = useState(FUNDING_SOURCES[0]);
   const [costAmount, setCostAmount] = useState('');
   const [costPodId, setCostPodId] = useState('');
+
+  // Revenue form state
+  const [revTitle, setRevTitle] = useState('');
+  const [revStream, setRevStream] = useState(REVENUE_STREAMS[0]);
+  const [revAmount, setRevAmount] = useState('');
+  const [revPodId, setRevPodId] = useState('');
 
   const currentStageIndex = SISTEM_STAGES.findIndex((s) => s.code === mission.stage);
   const currentStageObj = SISTEM_STAGES[currentStageIndex] || SISTEM_STAGES[0];
@@ -1250,11 +1397,16 @@ function MissionDetailView({
 
   const isClosed = mission.stage === 'CLOSED';
   const totalSpent = mission.costs.reduce((s, c) => s + c.amount, 0);
+  const totalRevenue = mission.revenues.reduce((s, r) => s + r.amount, 0);
+  const totalTargetRevenue = mission.pods.reduce(
+    (s, p) => s + (Number(p.targetRevenue) || 0),
+    0
+  );
+  const netMissionMargin = totalRevenue - totalSpent;
   const remainingBudget = mission.budget - totalSpent;
   const spendPct =
     mission.budget > 0 ? Math.min(100, Math.round((totalSpent / mission.budget) * 100)) : 0;
 
-  // Source breakdown
   const costBySource = useMemo(() => {
     const map = {};
     FUNDING_SOURCES.forEach((src) => (map[src] = 0));
@@ -1280,10 +1432,12 @@ function MissionDetailView({
       status: 'Sandbox',
       progress: 10,
       estimatedCost: Number(podEstCost) || 0,
+      targetRevenue: Number(podTargetRev) || 0,
     });
     setPodName('');
     setPodHypothesis('');
     setPodEstCost('');
+    setPodTargetRev('');
   };
 
   const submitCost = (e) => {
@@ -1300,6 +1454,20 @@ function MissionDetailView({
     setCostAmount('');
   };
 
+  const submitRevenue = (e) => {
+    e.preventDefault();
+    if (!revTitle.trim() || !Number(revAmount)) return;
+    onAddRevenue({
+      title: revTitle.trim(),
+      stream: revStream,
+      amount: Number(revAmount),
+      podId: revPodId,
+      date: new Date().toISOString().split('T')[0],
+    });
+    setRevTitle('');
+    setRevAmount('');
+  };
+
   const exportDossierCSV = () => {
     const rows = [
       ['Mission Code', mission.code],
@@ -1311,19 +1479,44 @@ function MissionDetailView({
       ['Headline Metric', mission.headlineMetric],
       ['Baseline -> Target', `${mission.baselineValue} -> ${mission.targetValue}`],
       ['Total Budget (MYR)', mission.budget],
-      ['Total Disbursed (MYR)', totalSpent],
+      ['Total Disbursed Cost (MYR)', totalSpent],
+      ['Total Commercial Revenue (MYR)', totalRevenue],
+      ['Net Commercial Return (MYR)', netMissionMargin],
       [],
-      ['POD CODE', 'POD NAME', 'HYPOTHESIS', 'STATUS', 'PROGRESS %', 'ESTIMATED (MYR)', 'ACTUAL (MYR)', 'EVIDENCE VERIFIED'],
-      ...mission.pods.map((p) => [
-        p.code,
-        p.name,
-        p.hypothesis,
-        p.status,
-        p.progress,
-        p.estimatedCost,
-        p.actualCost,
-        p.evidenceVerified ? 'YES' : 'PENDING',
-      ]),
+      [
+        'POD CODE',
+        'POD NAME',
+        'STATUS',
+        'PROGRESS %',
+        'EST COST (MYR)',
+        'ACTUAL COST (MYR)',
+        'TARGET REV (MYR)',
+        'ACTUAL REV (MYR)',
+        'NET MARGIN (MYR)',
+        'EVIDENCE VERIFIED',
+      ],
+      ...mission.pods.map((p) => {
+        const pRev = Number(p.actualRevenue) || 0;
+        const pCost = Number(p.actualCost) || 0;
+        return [
+          p.code,
+          p.name,
+          p.status,
+          p.progress,
+          p.estimatedCost,
+          pCost,
+          p.targetRevenue || 0,
+          pRev,
+          pRev - pCost,
+          p.evidenceVerified ? 'YES' : 'PENDING',
+        ];
+      }),
+      [],
+      ['DATE', 'REVENUE ITEM', 'REVENUE STREAM', 'LINKED POD', 'AMOUNT (MYR)'],
+      ...mission.revenues.map((r) => {
+        const linked = mission.pods.find((p) => p.id === r.podId);
+        return [r.date, r.title, r.stream, linked ? linked.code : 'Mission-Wide', r.amount];
+      }),
       [],
       ['DATE', 'EXPENSE ITEM', 'FUNDING SOURCE', 'LINKED POD', 'AMOUNT (MYR)'],
       ...mission.costs.map((c) => {
@@ -1334,12 +1527,15 @@ function MissionDetailView({
 
     const csvContent =
       'data:text/csv;charset=utf-8,' +
-      rows.map((r) => r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('
-');
+      rows
+        .map((r) =>
+          r.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')
+        )
+        .join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `${mission.code}_SISTEM_Evidence_Dossier.csv`);
+    link.setAttribute('download', `${mission.code}_SISTEM_Evidence_Revenue_Dossier.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -1507,7 +1703,7 @@ function MissionDetailView({
                 Mission Closed & Institutionalised (SG6 Complete)
               </p>
               <p className="text-xs text-teal-700">
-                Pod edits, cost entries, and stage transitions are locked. Only Steering Committee (Admin) can reopen this mission.
+                Pod edits, revenue/cost entries, and stage transitions are locked. Only Steering Committee (Admin) can reopen this mission.
               </p>
             </div>
           </div>
@@ -1529,6 +1725,18 @@ function MissionDetailView({
         </button>
 
         <button
+          onClick={() => setSubTab('revenues')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
+            subTab === 'revenues'
+              ? 'bg-emerald-700 text-white shadow-sm'
+              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+          }`}
+        >
+          <Coins className="w-4 h-4" />
+          <span>Pod Revenue Ledger ({mission.revenues.length})</span>
+        </button>
+
+        <button
           onClick={() => setSubTab('costs')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
             subTab === 'costs'
@@ -1537,7 +1745,7 @@ function MissionDetailView({
           }`}
         >
           <Receipt className="w-4 h-4" />
-          <span>Cost & Co-Investment Ledger ({mission.costs.length})</span>
+          <span>Cost & Co-Investment ({mission.costs.length})</span>
         </button>
 
         <button
@@ -1549,7 +1757,7 @@ function MissionDetailView({
           }`}
         >
           <FileCheck2 className="w-4 h-4" />
-          <span>Stage-Gate Review & Close ({currentStageObj.gate})</span>
+          <span>Stage-Gate Review ({currentStageObj.gate})</span>
         </button>
 
         <button
@@ -1565,7 +1773,7 @@ function MissionDetailView({
         </button>
       </div>
 
-      {/* TAB 1: DELIVERY PODS */}
+      {/* TAB 1: DELIVERY PODS (WITH REVENUE & MARGIN TRACKING) */}
       {subTab === 'pods' && (
         <div className="space-y-6">
           {canEdit && (
@@ -1573,26 +1781,26 @@ function MissionDetailView({
               onSubmit={submitPod}
               className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
             >
-              <div className="md:col-span-4">
+              <div className="md:col-span-3">
                 <label className="block text-xs font-semibold text-slate-600 mb-1">
                   New Delivery Pod Name
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g., Community Screening Sandbox"
+                  placeholder="e.g., Community Screening"
                   value={podName}
                   onChange={(e) => setPodName(e.target.value)}
                   className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
-              <div className="md:col-span-4">
+              <div className="md:col-span-3">
                 <label className="block text-xs font-semibold text-slate-600 mb-1">
-                  Pilot Hypothesis (Operational & Value Proof)
+                  Pilot Hypothesis
                 </label>
                 <input
                   type="text"
-                  placeholder="What measurable outcome will this pod prove?"
+                  placeholder="Operational & commercial value..."
                   value={podHypothesis}
                   onChange={(e) => setPodHypothesis(e.target.value)}
                   className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -1609,6 +1817,19 @@ function MissionDetailView({
                   value={podEstCost}
                   onChange={(e) => setPodEstCost(e.target.value)}
                   className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-emerald-700 mb-1">
+                  Target Revenue (MYR)
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  placeholder="800000"
+                  value={podTargetRev}
+                  onChange={(e) => setPodTargetRev(e.target.value)}
+                  className="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
               <div className="md:col-span-2">
@@ -1637,8 +1858,16 @@ function MissionDetailView({
               </div>
             ) : (
               mission.pods.map((pod) => {
-                const canVerifyEvidence =
-                  canEdit && currentUser.id !== 'u4'; // Anchor rep cannot verify own pod evidence
+                const canVerifyEvidence = canEdit && currentUser.id !== 'u4';
+                const podActualRev = Number(pod.actualRevenue) || 0;
+                const podTargetRevVal = Number(pod.targetRevenue) || 0;
+                const podActualCostVal = Number(pod.actualCost) || 0;
+                const podNetMargin = podActualRev - podActualCostVal;
+                const revAttainment =
+                  podTargetRevVal > 0
+                    ? Math.min(100, Math.round((podActualRev / podTargetRevVal) * 100))
+                    : 0;
+
                 return (
                   <div
                     key={pod.id}
@@ -1712,13 +1941,63 @@ function MissionDetailView({
                           </div>
                         )}
                       </div>
+
+                      {/* Pod Commercial Revenue & Margin Card */}
+                      <div className="mt-4 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-emerald-900 flex items-center gap-1">
+                            <Coins className="w-3.5 h-3.5 text-emerald-600" />
+                            Commercial Revenue ({revAttainment}% of Target)
+                          </span>
+                          <span
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded ${
+                              podNetMargin >= 0
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-rose-100 text-rose-700'
+                            }`}
+                          >
+                            Net: {podNetMargin >= 0 ? '+' : ''}
+                            {formatCurrency(podNetMargin)}
+                          </span>
+                        </div>
+
+                        <div className="flex items-baseline justify-between text-xs">
+                          <div>
+                            <span className="font-bold text-emerald-700 text-sm">
+                              {formatCurrency(podActualRev)}
+                            </span>{' '}
+                            <span className="text-slate-500">
+                              / {formatCurrency(podTargetRevVal)} target
+                            </span>
+                          </div>
+                          {canEdit && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setRevPodId(pod.id);
+                                setSubTab('revenues');
+                              }}
+                              className="text-[11px] font-semibold text-emerald-700 hover:underline cursor-pointer"
+                            >
+                              + Log Revenue →
+                            </button>
+                          )}
+                        </div>
+
+                        <div className="w-full bg-emerald-200/60 rounded-full h-1.5">
+                          <div
+                            className="bg-emerald-600 h-1.5 rounded-full transition-all"
+                            style={{ width: `${revAttainment}%` }}
+                          />
+                        </div>
+                      </div>
                     </div>
 
                     <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                       <div>
                         <span className="text-slate-400 block">Actual vs Est. Cost</span>
                         <span className="font-bold text-slate-800">
-                          {formatCurrency(pod.actualCost)}
+                          {formatCurrency(podActualCostVal)}
                         </span>{' '}
                         <span className="text-slate-400">
                           / {formatCurrency(pod.estimatedCost)}
@@ -1740,10 +2019,16 @@ function MissionDetailView({
                           pod.evidenceVerified
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                             : 'bg-slate-50 text-slate-500 border-slate-200'
-                        } ${canVerifyEvidence ? 'cursor-pointer hover:opacity-80' : 'opacity-60 cursor-not-allowed'}`}
+                        } ${
+                          canVerifyEvidence
+                            ? 'cursor-pointer hover:opacity-80'
+                            : 'opacity-60 cursor-not-allowed'
+                        }`}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>{pod.evidenceVerified ? 'Evidence Verified' : 'Pending Verification'}</span>
+                        <span>
+                          {pod.evidenceVerified ? 'Evidence Verified' : 'Pending Verification'}
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -1754,7 +2039,147 @@ function MissionDetailView({
         </div>
       )}
 
-      {/* TAB 2: COST & CO-INVESTMENT LEDGER */}
+      {/* TAB 2: POD REVENUE LEDGER */}
+      {subTab === 'revenues' && (
+        <div className="space-y-6">
+          {canEdit && (
+            <form
+              onSubmit={submitRevenue}
+              className="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+            >
+              <div className="md:col-span-4">
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Commercial Revenue / Off-Take Description
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g., Anchor Hospital Pilot Off-Take Contract"
+                  value={revTitle}
+                  onChange={(e) => setRevTitle(e.target.value)}
+                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div className="md:col-span-3">
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Revenue Stream
+                </label>
+                <select
+                  value={revStream}
+                  onChange={(e) => setRevStream(e.target.value)}
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  {REVENUE_STREAMS.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  Generating Pod
+                </label>
+                <select
+                  value={revPodId}
+                  onChange={(e) => setRevPodId(e.target.value)}
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                >
+                  <option value="">Mission-Wide</option>
+                  {mission.pods.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.code} · {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-semibold text-emerald-700 mb-1">
+                  Amount (MYR)
+                </label>
+                <input
+                  type="number"
+                  required
+                  min="1"
+                  placeholder="250000"
+                  value={revAmount}
+                  onChange={(e) => setRevAmount(e.target.value)}
+                  className="w-full px-3.5 py-2 text-sm border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+              <div className="md:col-span-1">
+                <button
+                  type="submit"
+                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold py-2 px-3 rounded-xl transition-colors cursor-pointer"
+                >
+                  Add
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-emerald-50/70 border-b border-emerald-100 text-[11px] font-bold uppercase tracking-wider text-emerald-900">
+                  <th className="py-3 px-4">Date</th>
+                  <th className="py-3 px-4">Commercial Revenue Item</th>
+                  <th className="py-3 px-4">Revenue Stream</th>
+                  <th className="py-3 px-4">Generating Pod</th>
+                  <th className="py-3 px-4 text-right">Amount (MYR)</th>
+                  {canEdit && <th className="py-3 px-4 text-right">Action</th>}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-sm">
+                {mission.revenues.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-10 text-center text-slate-400">
+                      No commercial revenue entries recorded yet.
+                    </td>
+                  </tr>
+                ) : (
+                  mission.revenues.map((rev) => {
+                    const linkedPod = mission.pods.find((p) => p.id === rev.podId);
+                    return (
+                      <tr key={rev.id} className="hover:bg-slate-50/70">
+                        <td className="py-3.5 px-4 text-xs font-mono text-slate-500">
+                          {rev.date}
+                        </td>
+                        <td className="py-3.5 px-4 font-semibold text-slate-800">
+                          {rev.title}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            {rev.stream}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-xs text-slate-600">
+                          {linkedPod ? `${linkedPod.code} · ${linkedPod.name}` : 'Mission-Wide'}
+                        </td>
+                        <td className="py-3.5 px-4 text-right font-bold text-emerald-700">
+                          +{formatCurrency(rev.amount)}
+                        </td>
+                        {canEdit && (
+                          <td className="py-3.5 px-4 text-right">
+                            <button
+                              onClick={() => onDeleteRevenue(rev.id)}
+                              className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: COST & CO-INVESTMENT LEDGER */}
       {subTab === 'costs' && (
         <div className="space-y-6">
           {canEdit && (
@@ -1900,10 +2325,9 @@ function MissionDetailView({
         </div>
       )}
 
-      {/* TAB 3: STAGE-GATE GOVERNANCE & MISSION CLOSURE */}
+      {/* TAB 4: STAGE-GATE GOVERNANCE & MISSION CLOSURE */}
       {subTab === 'gates' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Gate Decision Form */}
           <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900">
@@ -1974,7 +2398,6 @@ function MissionDetailView({
             )}
           </div>
 
-          {/* Immutable Gate Audit Log */}
           <div className="lg:col-span-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
             <h3 className="text-base font-bold text-slate-900">
               Secretariat Stage-Gate Decision Log
@@ -2006,13 +2429,13 @@ function MissionDetailView({
         </div>
       )}
 
-      {/* TAB 4: EVIDENCE & FINANCIAL REPORT */}
+      {/* TAB 5: EVIDENCE & FINANCIAL REPORT (WITH POD-BY-POD P&L) */}
       {subTab === 'report' && (
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div>
               <h3 className="text-base font-bold text-slate-900">
-                Mission Evidence & Financial Dossier
+                Mission Evidence & Commercial Financial Dossier
               </h3>
               <p className="text-xs text-slate-500">
                 Decision-grade summary for Steering Committee, Anchor Ministry, and NSC reporting.
@@ -2027,10 +2450,10 @@ function MissionDetailView({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
               <span className="text-xs font-semibold text-slate-400 uppercase">
-                Total Mission Commitment
+                Total Mission Budget
               </span>
               <p className="text-2xl font-bold text-slate-900 mt-2">
                 {formatCurrency(mission.budget)}
@@ -2055,16 +2478,88 @@ function MissionDetailView({
               </div>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span className="text-xs font-semibold text-slate-400 uppercase">
-                Pod Evidence Readiness
+            <div className="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm">
+              <span className="text-xs font-semibold text-emerald-700 uppercase">
+                Pod Commercial Revenue
               </span>
               <p className="text-2xl font-bold text-emerald-600 mt-2">
-                {mission.pods.filter((p) => p.evidenceVerified).length} / {mission.pods.length} Pods
+                {formatCurrency(totalRevenue)}
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Independently verified for SG5/SG6
+                Target: {formatCurrency(totalTargetRevenue)}
               </p>
+            </div>
+
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <span className="text-xs font-semibold text-slate-400 uppercase">
+                Net Commercial Return
+              </span>
+              <p
+                className={`text-2xl font-bold mt-2 ${
+                  netMissionMargin >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                }`}
+              >
+                {netMissionMargin >= 0 ? '+' : ''}
+                {formatCurrency(netMissionMargin)}
+              </p>
+              <p className="text-xs text-slate-500 mt-1">
+                {mission.pods.filter((p) => p.evidenceVerified).length} / {mission.pods.length} Pods Verified
+              </p>
+            </div>
+          </div>
+
+          {/* Pod-by-Pod Revenue vs Cost Table */}
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="p-5 border-b border-slate-100">
+              <h4 className="text-sm font-bold text-slate-900">
+                Pod-by-Pod Commercial Revenue vs. Cost Breakdown
+              </h4>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th className="py-3 px-4">Pod</th>
+                    <th className="py-3 px-4">Stage</th>
+                    <th className="py-3 px-4 text-right">Actual Cost</th>
+                    <th className="py-3 px-4 text-right">Target Revenue</th>
+                    <th className="py-3 px-4 text-right">Actual Revenue</th>
+                    <th className="py-3 px-4 text-right">Net Margin</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {mission.pods.map((p) => {
+                    const pCost = Number(p.actualCost) || 0;
+                    const pRev = Number(p.actualRevenue) || 0;
+                    const pMargin = pRev - pCost;
+                    return (
+                      <tr key={p.id}>
+                        <td className="py-3 px-4 font-bold text-slate-900">
+                          {p.code} · {p.name}
+                        </td>
+                        <td className="py-3 px-4 text-slate-600">{p.status}</td>
+                        <td className="py-3 px-4 text-right font-semibold text-slate-700">
+                          {formatCurrency(pCost)}
+                        </td>
+                        <td className="py-3 px-4 text-right text-slate-500">
+                          {formatCurrency(p.targetRevenue)}
+                        </td>
+                        <td className="py-3 px-4 text-right font-bold text-emerald-700">
+                          {formatCurrency(pRev)}
+                        </td>
+                        <td
+                          className={`py-3 px-4 text-right font-bold ${
+                            pMargin >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                          }`}
+                        >
+                          {pMargin >= 0 ? '+' : ''}
+                          {formatCurrency(pMargin)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           </div>
 
@@ -2168,7 +2663,6 @@ function NewMissionModal({ onClose, onCreate }) {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-sm">
-          {/* Track Selector */}
           <div className="grid grid-cols-2 gap-3">
             <button
               type="button"
