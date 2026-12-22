@@ -58,8 +58,8 @@ const SISTEM_STAGES = [
     name: 'Anchor & Consortium',
     shortName: 'S3 · Anchor',
     gateQuestion: 'Are anchor buyer commitments & co-investment locked in?',
-    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    dot: 'bg-indigo-500',
+    badge: 'bg-blue-50 text-blue-700 border-blue-200',
+    dot: 'bg-blue-500',
   },
   {
     code: 'S4',
@@ -125,11 +125,15 @@ const formatCurrency = (val) =>
 const getStageInfo = (stageCode) =>
   SISTEM_STAGES.find((s) => s.code === stageCode) || SISTEM_STAGES[0];
 
+function Brand(){
+  return <img className="w-36 h-11 object-contain object-left" referrerPolicy="no-referrer" src="https://cdn.prod.website-files.com/6719e3902a71ea8154ba371d/6996a2c470a01e3f32ffa080_M30.png" alt="MRANTI" />;
+}
+
 function PlaybookLink() {
   return (
     <a href="https://mranti-sistem.shaarialwi.workers.dev/" target="_blank" rel="noopener noreferrer"
        aria-label="Open Mission Playbook in a new tab" title="Mission Playbook · Opens in a new tab"
-       className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2">
+       className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2">
       <BookOpen size={15} aria-hidden="true" /> Mission Playbook <ExternalLink size={13} aria-hidden="true" />
     </a>
   );
@@ -483,109 +487,40 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-      {/* TOP NAVIGATION BAR */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="bg-indigo-600 p-2 rounded-lg shadow-inner flex items-center justify-center">
-              <Target className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-base tracking-tight text-white">
-                  MRANTI SISTEM
-                </span>
-                <PlaybookLink />
-              </div>
-              <p className="text-[11px] text-slate-400 hidden sm:block">
-                Mission-Driven Initiatives · Stage-Gate (SG1–SG6), Pod & Revenue Tracker
-              </p>
-            </div>
-          </div>
-
-          <nav className="flex items-center bg-slate-800/80 p-1 rounded-xl border border-slate-700">
-            <button
-              onClick={() => {
-                setActiveTab('dashboard');
-                setSelectedMissionId(null);
-              }}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
-                activeTab === 'dashboard' && !selectedMission
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              <span>Mission Control</span>
-            </button>
-            <button
-              onClick={() => {
-                setActiveTab('missions');
-                setSelectedMissionId(null);
-              }}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
-                activeTab === 'missions' || selectedMission
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <FolderKanban className="w-4 h-4" />
-              <span>Missions & Pods</span>
-              <span className="ml-1 text-xs bg-slate-700 text-slate-200 px-1.5 py-0.5 rounded-full">
-                {missions.length}
-              </span>
-            </button>
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <button onClick={()=>{disconnect();location.reload()}} className="text-xs font-semibold text-slate-200 hover:text-white">Disconnect</button>
-            <button
-              onClick={() => request()}
-              title={syncError || 'Reload from Google Sheets'}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-                syncStatus === 'synced'
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25'
-                  : syncStatus === 'syncing' || syncStatus === 'loading'
-                  ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
-                  : syncStatus === 'error'
-                  ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
-              }`}
-            >
-              {syncStatus === 'syncing' || syncStatus === 'loading' ? (
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-              ) : syncStatus === 'synced' ? (
-                <Cloud className="w-3.5 h-3.5" />
-              ) : (
-                <CloudOff className="w-3.5 h-3.5" />
-              )}
-              <span className="hidden sm:inline">
-                {syncStatus === 'synced'
-                  ? 'Sheets Live'
-                  : syncStatus === 'syncing'
-                  ? 'Saving...'
-                  : syncStatus === 'loading'
-                  ? 'Loading...'
-                  : syncStatus === 'error'
-                  ? 'Sync Error'
-                  : 'Connect Sheet'}
-              </span>
-            </button>
-
-            {signedInEmail && (
-              <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2" title={signedInEmail}>
-                <UserCheck className="h-4 w-4 shrink-0 text-emerald-400" />
-                <span className="max-w-[160px] truncate text-xs font-medium text-white sm:max-w-[240px]">{signedInEmail}</span>
-              </div>
-            )}
-
-          </div>
+    <div className="workspace min-h-screen flex flex-col">
+      <style>{`
+      .workspace{--color-blue-600:#2563eb;--color-blue-700:#1d4ed8;--color-slate-900:#0f172a;background:linear-gradient(165deg,#f8fbff,#edf4ff 65%,#f6faff);color:#10182b;font-family:Inter,'Segoe UI',Arial,sans-serif}
+      .workspace button{cursor:pointer}.workspace button:disabled{cursor:not-allowed}
+      .workspace .paper,.workspace main .bg-white.shadow-sm{background:white;border:1px solid #dce6f4;border-radius:21px;box-shadow:0 10px 26px #285cc810,0 2px 5px #19396906}
+      .paper{padding:clamp(16px,1.6vw,24px);min-width:0}
+      .workspace .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#2563eb}
+      .workspace .primary{background:#2563eb;color:white;border-radius:13px;font-weight:700;padding:12px 16px;box-shadow:0 7px 18px #2563eb30;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+      .workspace .primary:hover{background:#1d4ed8}
+      .workspace header nav>*{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:16px 3px;color:#475569;font-size:13px;font-weight:700;white-space:nowrap}
+      .workspace header nav>*:hover,.workspace header nav>[aria-current=page]{color:#1d4ed8;border-color:#2563eb}
+      .workspace header nav a svg:first-child{display:none}
+      @media(max-width:600px){.workspace header nav>*{font-size:11px;padding:10px 0}.workspace header nav a svg{display:none}.workspace header.paper{padding:12px}}
+      `}</style>
+      <header className="paper xl:sticky top-2 z-30 mx-auto mt-3 flex flex-wrap items-center justify-between gap-3" style={{width:'min(96%,1560px)',paddingBlock:10}}>
+        <div className="flex items-center gap-3"><Brand/><Target className="text-blue-600" size={29}/></div>
+        <nav className="flex items-center justify-center gap-3 sm:gap-7 w-full xl:w-auto order-last xl:order-none">
+          <button aria-current={!selectedMission && activeTab==='dashboard'?'page':undefined} onClick={()=>{setActiveTab('dashboard');setSelectedMissionId(null)}}>Dashboard</button>
+          <button aria-current={selectedMission || activeTab==='missions'?'page':undefined} onClick={()=>{setActiveTab('missions');setSelectedMissionId(null)}}>Missions &amp; Pods <span className="text-blue-600">{missions.length}</span></button>
+          <PlaybookLink/>
+        </nav>
+        <div className="flex flex-wrap items-center gap-3">
+          <button onClick={()=>request()} title="Reload from Google Sheets" className="text-emerald-700 text-xs flex gap-1 items-center font-semibold"><Cloud size={15}/>Sheets Live</button>
+          <button className="primary" onClick={()=>setIsNewMissionModalOpen(true)}><Plus size={17}/>New mission</button>
+          {signedInEmail && <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-2 py-1">
+            <span className="rounded-lg bg-blue-100 text-blue-600 p-2"><UserCheck size={18}/></span>
+            <div><div title={signedInEmail} className="text-xs font-bold truncate max-w-48">{signedInEmail}</div>
+            <button onClick={()=>{disconnect();location.reload()}} className="text-xs text-slate-500 hover:text-blue-700">Disconnect</button></div>
+          </div>}
         </div>
       </header>
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="mx-auto flex-1 py-9" style={{width:"min(96%,1560px)"}}>
         {selectedMission ? (
           <MissionDetailView
             mission={selectedMission}
@@ -645,9 +580,9 @@ export default function App() {
         />
       )}
 
-      {syncStatus!=='synced' && <div style={{position:'fixed',inset:0,zIndex:9999,background:'#111b36',display:'grid',placeItems:'center',overflow:'auto',padding:16}}>
-        <section className="bg-white rounded-3xl p-8 shadow-xl w-full max-w-md space-y-4">
-        <div className="font-bold text-indigo-700 tracking-widest text-xs">MRANTI · SISTEM</div>
+      {syncStatus!=='synced' && <div style={{position:'fixed',inset:0,zIndex:9999,background:'linear-gradient(145deg,#f8fbff,#e8f1ff)',display:'grid',placeItems:'center',overflow:'auto',padding:16}}>
+        <section className="paper w-full max-w-md space-y-5" style={{padding:32}}>
+        <Brand/><div className="eyebrow">MRANTI SISTEM workspace</div>
         <h1 className="text-2xl font-bold">Mission &amp; Pod Tracker</h1>
         {['login','error'].includes(syncStatus)?<>
         <p className="text-sm text-slate-600">Use your MRANTI Google account. Spreadsheet sharing determines who can read or edit.</p>
@@ -656,7 +591,7 @@ export default function App() {
         <label className="block text-sm mt-3">SISTEM spreadsheet URL or ID<input className="w-full rounded-lg border p-2" value={book} onChange={e=>setBook(e.target.value)}/></label>
         </details>
         {syncError && <p role="alert" className="text-sm text-red-700">{syncError} Check the sheet before retrying an edit.</p>}
-        <button className="w-full bg-indigo-600 rounded-xl text-white font-semibold p-3" onClick={()=>request(null,true)}>Sign in with Google</button>
+        <button className="w-full primary" onClick={()=>request(null,true)}>Sign in with Google</button>
         <p className="text-xs text-slate-500">Google requests access to your spreadsheets. This app reads and updates the selected workbook. This browser remembers the spreadsheet address after sign-in.</p>
         </>:<p role="status">{syncStatus==='loading'?'Connecting to Google Sheets…':'Saving changes…'}</p>}
         {syncStatus === 'login' && <PlaybookLink />}
@@ -681,190 +616,59 @@ function MissionControlDashboard({
   const netPortfolioMargin = stats.totalActualRevenue - stats.totalActualCost;
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            SISTEM Mission Control Dashboard
-          </h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Dual-track orchestration across National Mission Initiatives (NMI) and Industry Mission Initiatives (IMI).
-          </p>
-        </div>
-        <button
-          onClick={onOpenNewModal}
-          className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Activate New Mission (S1)</span>
-        </button>
+    <div className="space-y-5">
+      <div className="pb-6 border-b border-blue-100">
+        <p className="eyebrow">MRANTI SISTEM workspace</p>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Mission Control</h1>
+        <p className="text-sm text-slate-600 mt-2">Track national and industry missions, delivery pods and commercial outcomes.</p>
       </div>
-
-      {/* Top KPI Cards (5 cards including Commercial Pod Revenue) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Active Missions
-            </span>
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-              <Target className="w-4 h-4" />
+      <div className="grid md:grid-cols-2 gap-5">
+        {[
+          ['Missions',stats.total, 'National and industry initiatives',stats.nmiCount,stats.imiCount,'NMI','IMI',stats.closedCount+' closed'],
+          ['Delivery pods',stats.totalPods,'Evidence verification across all missions',stats.verifiedPods,stats.totalPods-stats.verifiedPods,'Verified','Pending',stats.inSandbox+' missions in S5']
+        ].map(([name,total,desc,x,y,l,r,note])=>
+          <section className="paper" key={name}>
+            <div className="flex justify-between gap-3"><div><h2 className="font-bold">{name}</h2><p className="text-xs text-slate-500 mt-1">{desc}</p></div><b className="text-4xl font-extrabold">{total}</b></div>
+            <div className="flex overflow-hidden rounded-full h-3 my-4 bg-slate-100">
+              <div className="bg-blue-600" style={{width:(total?100*x/total:0)+'%'}}/>
+              <div className="bg-cyan-500" style={{width:(total?100*y/total:0)+'%'}}/>
             </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold text-slate-900">{stats.total}</span>
-            <span className="text-xs font-medium text-slate-500">
-              ({stats.nmiCount} NMI · {stats.imiCount} IMI)
-            </span>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5 text-[11px] text-slate-600">
-            <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">
-              {stats.inSandbox} S5 Pods
-            </span>
-            <span className="px-2 py-0.5 rounded bg-teal-50 text-teal-700 font-medium">
-              {stats.closedCount} Closed
-            </span>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Delivery Pods
-            </span>
-            <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
-              <FlaskConical className="w-4 h-4" />
+            <div className="grid grid-cols-2 gap-6 text-xs text-slate-600">
+              <span><b className="float-right text-slate-900">{x}</b><span className="text-blue-600">●</span> {l}</span>
+              <span><b className="float-right text-slate-900">{y}</b><span className="text-cyan-500">●</span> {r}</span>
             </div>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-bold text-slate-900">{stats.totalPods}</span>
-            <span className="text-xs font-medium text-emerald-600">
-              {stats.verifiedPods} Verified
-            </span>
-          </div>
-          <div className="mt-3 w-full bg-slate-100 rounded-full h-1.5">
-            <div
-              className="bg-emerald-500 h-1.5 rounded-full"
-              style={{
-                width: `${
-                  stats.totalPods > 0
-                    ? Math.round((stats.verifiedPods / stats.totalPods) * 100)
-                    : 0
-                }%`,
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Budget & Spend
-            </span>
-            <div className="p-2 bg-blue-50 text-blue-600 rounded-lg">
-              <DollarSign className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl font-bold text-slate-900">
-              {formatCurrency(stats.totalActualCost)}
-            </span>
-          </div>
-          <p className="mt-2 text-xs text-slate-500">
-            Pool: <span className="font-semibold text-slate-700">{formatCurrency(stats.totalBudget)}</span>
-          </p>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Anchor Co-Invest
-            </span>
-            <div className="p-2 bg-amber-50 text-amber-600 rounded-lg">
-              <Scale className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl font-bold text-slate-900">
-              {formatCurrency(stats.anchorCoInvest)}
-            </span>
-          </div>
-          <p className="mt-2 text-xs text-amber-700 font-medium">
-            {coInvestRatio}% private match
-          </p>
-        </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm bg-gradient-to-br from-white to-emerald-50/40">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              Pod Revenue
-            </span>
-            <div className="p-2 bg-emerald-100 text-emerald-700 rounded-lg">
-              <TrendingUp className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-xl font-bold text-emerald-700">
-              {formatCurrency(stats.totalActualRevenue)}
-            </span>
-          </div>
-          <p className="mt-2 text-xs font-medium text-slate-600">
-            Net Return:{' '}
-            <span
-              className={
-                netPortfolioMargin >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-bold'
-              }
-            >
-              {netPortfolioMargin >= 0 ? '+' : ''}
-              {formatCurrency(netPortfolioMargin)}
-            </span>
-          </p>
-        </div>
+            <div className="mt-5 flex justify-between text-xs"><a className="font-bold text-blue-600" href="#portfolio">Show details ↓</a><span className="text-slate-500">{note}</span></div>
+          </section>)}
       </div>
-
-      {/* Stage-Gate Funnel Overview */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              SISTEM 6-Stage & Gate Pipeline (SG1 → SG6)
-            </h2>
-            <p className="text-xs text-slate-500">
-              Every gate can say no. Click any mission below to inspect its gate decisions, pods, revenue, and cost ledger.
-            </p>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-          {SISTEM_STAGES.map((st) => {
-            const count = missions.filter((m) => m.stage === st.code).length;
-            return (
-              <div
-                key={st.code}
-                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-indigo-700">{st.code}</span>
-                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">
-                    {st.gate}
-                  </span>
-                </div>
-                <p className="text-xs font-semibold text-slate-800 mt-2 line-clamp-2">
-                  {st.name}
-                </p>
-                <div className="mt-3 flex items-baseline justify-between">
-                  <span className="text-xl font-bold text-slate-900">{count}</span>
-                  <span className="text-[11px] text-slate-400">
-                    {count === 1 ? 'mission' : 'missions'}
-                  </span>
-                </div>
-              </div>
-            );
+      <div className="grid xl:grid-cols-[2.2fr_1fr] gap-5">
+        <section className="paper">
+          <p className="eyebrow">Stage gates · SG1–SG6</p>
+          <h2 className="text-xl font-extrabold mt-1 tracking-tight">Mission pipeline</h2>
+          <p className="text-sm text-slate-500 mt-1 mb-5">Select a mission to review its progress and gate decisions.</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {SISTEM_STAGES.map(st=>{
+            const group=missions.filter(m=>m.stage===st.code);
+            return <div key={st.code} className={'border rounded-2xl p-3 min-h-28 '+(group.length?'border-blue-200 bg-blue-50/50':'border-slate-200')}>
+              <div className="flex justify-between items-center text-xs font-bold text-blue-700">{st.code}<span className="text-lg text-slate-900">{group.length}</span></div>
+              <h3 className="text-xs font-semibold text-slate-700 mt-1">{st.name}</h3>
+              {group.map(m=><button key={m.id} title={m.name} onClick={()=>onSelectMission(m.id)} className="block text-xs text-blue-700 font-bold mt-2 text-left hover:underline break-all">{m.code || m.name} ↗</button>)}
+            </div>
           })}
-        </div>
+          <button className="rounded-2xl border border-dashed border-blue-300 bg-blue-50 text-blue-700 font-bold text-sm min-h-28 hover:bg-blue-100" onClick={onOpenNewModal}>+ New mission</button>
+          </div>
+        </section>
+        <section className="paper">
+          <p className="eyebrow">Financial overview</p>
+          <h2 className="text-xl font-extrabold mt-1 tracking-tight">Budget &amp; returns</h2>
+          <div className="mt-3 divide-y divide-slate-100">
+          {[['Total budget',stats.totalBudget],['Actual spend',stats.totalActualCost],['Anchor co-investment ('+coInvestRatio+'%)',stats.anchorCoInvest],['Pod revenue',stats.totalActualRevenue],['Net return',netPortfolioMargin]].map(([label,value])=>
+            <div key={label} className="flex flex-wrap items-center justify-between gap-2 py-3.5 text-sm"><span className="text-slate-600">{label}</span><b className={label==='Net return'?(value<0?'text-red-600':'text-emerald-700'):''}>{formatCurrency(value)}</b></div>)}
+          </div>
+        </section>
       </div>
 
       {/* Mission Portfolio Scorecards */}
-      <div className="space-y-4">
+      <div id="portfolio" className="space-y-4 scroll-mt-44">
         <h2 className="text-base font-bold text-slate-900">
           Mission Portfolio, Headline Metrics & Commercial Revenue
         </h2>
@@ -878,7 +682,7 @@ function MissionControlDashboard({
               <div
                 key={mission.id}
                 onClick={() => onSelectMission(mission.id)}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all cursor-pointer flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-blue-300 transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -913,7 +717,7 @@ function MissionControlDashboard({
                   <div className="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
                     <div className="flex items-center justify-between text-[11px] font-semibold text-slate-700">
                       <span>Headline Metric Target</span>
-                      <span className="text-indigo-600">{mission.currentMetricProgress}%</span>
+                      <span className="text-blue-600">{mission.currentMetricProgress}%</span>
                     </div>
                     <p className="text-xs text-slate-600 mt-1 line-clamp-1">
                       {mission.headlineMetric}
@@ -924,7 +728,7 @@ function MissionControlDashboard({
                     </div>
                     <div className="mt-1.5 w-full bg-slate-200 rounded-full h-1.5">
                       <div
-                        className="bg-indigo-600 h-1.5 rounded-full"
+                        className="bg-blue-600 h-1.5 rounded-full"
                         style={{ width: `${mission.currentMetricProgress}%` }}
                       />
                     </div>
@@ -944,7 +748,7 @@ function MissionControlDashboard({
                       {formatCurrency(earned)} Rev
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 font-semibold text-indigo-600">
+                  <span className="inline-flex items-center gap-1 font-semibold text-blue-600">
                     Open <ChevronRight className="w-4 h-4" />
                   </span>
                 </div>
@@ -984,7 +788,7 @@ function MissionDirectoryView({
         </div>
         <button
           onClick={onOpenNewModal}
-          className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Key-In New Mission</span>
@@ -1000,13 +804,13 @@ function MissionDirectoryView({
             placeholder="Search mission title, code, ministry owner, or anchor company..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-full pl-10 pr-4 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
         <select
           value={trackFilter}
           onChange={(e) => setTrackFilter(e.target.value)}
-          className="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="ALL">All Tracks (NMI + IMI)</option>
           <option value="NMI">NMI · Government-Led</option>
@@ -1015,7 +819,7 @@ function MissionDirectoryView({
         <select
           value={stageFilter}
           onChange={(e) => setStageFilter(e.target.value)}
-          className="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         >
           <option value="ALL">All Stages (S1 – Closed)</option>
           {SISTEM_STAGES.map((s) => (
@@ -1114,7 +918,7 @@ function MissionDirectoryView({
                         <div className="inline-flex items-center gap-2">
                           <button
                             onClick={() => onSelectMission(mission.id)}
-                            className="px-3 py-1.5 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-semibold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer"
                           >
                             Manage
                           </button>
@@ -1343,7 +1147,7 @@ function MissionDetailView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Back to Missions</span>
@@ -1414,30 +1218,30 @@ function MissionDetailView({
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                   Orchestrator
                 </span>
-                <span className="text-xs font-bold text-indigo-700">{mission.orchestrator}</span>
+                <span className="text-xs font-bold text-blue-700">{mission.orchestrator}</span>
               </div>
             </div>
           </div>
 
           {/* Headline North Star Metric Box */}
-          <div className="lg:w-80 bg-indigo-950 text-white p-5 rounded-2xl shadow-sm shrink-0">
-            <div className="flex items-center justify-between text-xs text-indigo-300 font-semibold">
+          <div className="lg:w-80 bg-blue-950 text-white p-5 rounded-2xl shadow-sm shrink-0">
+            <div className="flex items-center justify-between text-xs text-blue-300 font-semibold">
               <span>ONE HEADLINE METRIC</span>
-              <Target className="w-4 h-4 text-indigo-400" />
+              <Target className="w-4 h-4 text-blue-400" />
             </div>
             <p className="text-sm font-bold mt-2 leading-snug">{mission.headlineMetric}</p>
-            <div className="mt-3 flex items-center justify-between text-xs text-indigo-200">
+            <div className="mt-3 flex items-center justify-between text-xs text-blue-200">
               <span>{mission.baselineValue}</span>
               <span>→ {mission.targetValue}</span>
             </div>
-            <div className="mt-2 w-full bg-indigo-900 rounded-full h-2">
+            <div className="mt-2 w-full bg-blue-900 rounded-full h-2">
               <div
                 className="bg-emerald-400 h-2 rounded-full transition-all"
                 style={{ width: `${mission.currentMetricProgress}%` }}
               />
             </div>
             <div className="mt-3 flex items-center justify-between">
-              <span className="text-xs text-indigo-300">
+              <span className="text-xs text-blue-300">
                 Trajectory: <strong className="text-white">{mission.currentMetricProgress}%</strong>
               </span>
               {canEdit && (
@@ -1471,7 +1275,7 @@ function MissionDetailView({
                   key={st.code}
                   className={`p-2.5 rounded-xl border text-xs transition-all ${
                     isCurrent
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                      ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
                       : isCompleted
                       ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                       : 'bg-slate-50 text-slate-400 border-slate-200'
@@ -1587,7 +1391,7 @@ function MissionDetailView({
                   placeholder="e.g., Community Screening"
                   value={podName}
                   onChange={(e) => setPodName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div className="md:col-span-3">
@@ -1599,7 +1403,7 @@ function MissionDetailView({
                   placeholder="Operational & commercial value..."
                   value={podHypothesis}
                   onChange={(e) => setPodHypothesis(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div className="md:col-span-2">
@@ -1612,7 +1416,7 @@ function MissionDetailView({
                   placeholder="500000"
                   value={podEstCost}
                   onChange={(e) => setPodEstCost(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div className="md:col-span-2">
@@ -1631,7 +1435,7 @@ function MissionDetailView({
               <div className="md:col-span-2">
                 <button
                   type="submit"
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2 px-4 rounded-xl transition-colors cursor-pointer"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-4 rounded-xl transition-colors cursor-pointer"
                 >
                   + Add Pod
                 </button>
@@ -1672,7 +1476,7 @@ function MissionDetailView({
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="text-[11px] font-mono font-bold text-indigo-600">
+                          <span className="text-[11px] font-mono font-bold text-blue-600">
                             {pod.code}
                           </span>
                           <h3 className="text-base font-bold text-slate-900">{pod.name}</h3>
@@ -1715,7 +1519,7 @@ function MissionDetailView({
                       <div className="mt-4">
                         <div className="flex items-center justify-between text-xs mb-1">
                           <span className="font-semibold text-slate-600">Pilot Execution</span>
-                          <span className="font-bold text-indigo-600">{pod.progress}%</span>
+                          <span className="font-bold text-blue-600">{pod.progress}%</span>
                         </div>
                         {canEdit ? (
                           <input
@@ -1726,12 +1530,12 @@ function MissionDetailView({
                             onChange={(e) =>
                               onUpdatePod(pod.id, { progress: Number(e.target.value) })
                             }
-                            className="w-full accent-indigo-600 cursor-pointer"
+                            className="w-full accent-blue-600 cursor-pointer"
                           />
                         ) : (
                           <div className="w-full bg-slate-100 rounded-full h-2">
                             <div
-                              className="bg-indigo-600 h-2 rounded-full"
+                              className="bg-blue-600 h-2 rounded-full"
                               style={{ width: `${pod.progress}%` }}
                             />
                           </div>
@@ -1993,7 +1797,7 @@ function MissionDetailView({
                   placeholder="e.g., Clinical Trial Equipment Batch"
                   value={costTitle}
                   onChange={(e) => setCostTitle(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div className="md:col-span-3">
@@ -2003,7 +1807,7 @@ function MissionDetailView({
                 <select
                   value={costSource}
                   onChange={(e) => setCostSource(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   {FUNDING_SOURCES.map((src) => (
                     <option key={src} value={src}>
@@ -2019,7 +1823,7 @@ function MissionDetailView({
                 <select
                   value={costPodId}
                   onChange={(e) => setCostPodId(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">Mission-Wide</option>
                   {mission.pods.map((p) => (
@@ -2040,13 +1844,13 @@ function MissionDetailView({
                   placeholder="150000"
                   value={costAmount}
                   onChange={(e) => setCostAmount(e.target.value)}
-                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div className="md:col-span-1">
                 <button
                   type="submit"
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2 px-3 rounded-xl transition-colors cursor-pointer"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 px-3 rounded-xl transition-colors cursor-pointer"
                 >
                   Add
                 </button>
@@ -2129,7 +1933,7 @@ function MissionDetailView({
               <h3 className="text-base font-bold text-slate-900">
                 Stage-Gate Decision ({currentStageObj.gate})
               </h3>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-blue-700">
                 Current: {currentStageObj.shortName}
               </span>
             </div>
@@ -2178,13 +1982,13 @@ function MissionDetailView({
                     placeholder="Record evidence rationale, anchor commitment status, or conditions..."
                     value={gateNote}
                     onChange={(e) => setGateNote(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors cursor-pointer"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors cursor-pointer"
                 >
                   {nextStageObj?.code === 'CLOSED' && gateDecision === 'Approved'
                     ? 'Approve SG6 & Close Mission'
@@ -2210,7 +2014,7 @@ function MissionDetailView({
                     className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-indigo-700">
+                      <span className="font-bold text-blue-700">
                         {entry.gate} · {entry.decision}
                       </span>
                       <span className="font-mono text-slate-400">{entry.date}</span>
@@ -2263,12 +2067,12 @@ function MissionDetailView({
               <span className="text-xs font-semibold text-slate-400 uppercase">
                 Actual Disbursed ({spendPct}%)
               </span>
-              <p className="text-2xl font-bold text-indigo-600 mt-2">
+              <p className="text-2xl font-bold text-blue-600 mt-2">
                 {formatCurrency(totalSpent)}
               </p>
               <div className="mt-2 w-full bg-slate-100 rounded-full h-2">
                 <div
-                  className="bg-indigo-600 h-2 rounded-full"
+                  className="bg-blue-600 h-2 rounded-full"
                   style={{ width: `${spendPct}%` }}
                 />
               </div>
@@ -2384,7 +2188,7 @@ function MissionDetailView({
                           className={`h-2 rounded-full ${
                             source === 'Anchor Co-Investment'
                               ? 'bg-amber-500'
-                              : 'bg-indigo-600'
+                              : 'bg-blue-600'
                           }`}
                           style={{ width: `${pct}%` }}
                         />
@@ -2504,7 +2308,7 @@ function NewMissionModal({ onClose, onCreate }) {
               placeholder="e.g., National Precision Oncology & Diagnostics"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -2518,7 +2322,7 @@ function NewMissionModal({ onClose, onCreate }) {
                 placeholder={track === 'NMI' ? 'e.g., MOSTI / MOH' : 'e.g., Petronas / Consortium'}
                 value={missionOwner}
                 onChange={(e) => setMissionOwner(e.target.value)}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -2530,7 +2334,7 @@ function NewMissionModal({ onClose, onCreate }) {
                 placeholder={track === 'NMI' ? 'e.g., Corporate Buyer Group' : 'e.g., MITI / KKD'}
                 value={missionDriver}
                 onChange={(e) => setMissionDriver(e.target.value)}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -2544,7 +2348,7 @@ function NewMissionModal({ onClose, onCreate }) {
               placeholder="e.g., Cut hospital readmission rates across pilot districts"
               value={headlineMetric}
               onChange={(e) => setHeadlineMetric(e.target.value)}
-              className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -2558,7 +2362,7 @@ function NewMissionModal({ onClose, onCreate }) {
                 placeholder="e.g., 24% Baseline"
                 value={baselineValue}
                 onChange={(e) => setBaselineValue(e.target.value)}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -2570,7 +2374,7 @@ function NewMissionModal({ onClose, onCreate }) {
                 placeholder="e.g., < 12% by 2029"
                 value={targetValue}
                 onChange={(e) => setTargetValue(e.target.value)}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
             <div>
@@ -2583,7 +2387,7 @@ function NewMissionModal({ onClose, onCreate }) {
                 placeholder="1500000"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
@@ -2597,7 +2401,7 @@ function NewMissionModal({ onClose, onCreate }) {
               placeholder="Describe the challenge and expected sandbox outcomes..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-3.5 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
 
@@ -2611,7 +2415,7 @@ function NewMissionModal({ onClose, onCreate }) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm cursor-pointer"
+              className="px-5 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-sm cursor-pointer"
             >
               Activate Mission (S1)
             </button>
