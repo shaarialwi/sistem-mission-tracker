@@ -20,6 +20,8 @@ import {
   X,
   Download,
   Target,
+  BookOpen,
+  ExternalLink,
   FlaskConical,
   Scale,
   FileCheck2,
@@ -122,6 +124,16 @@ const formatCurrency = (val) =>
 
 const getStageInfo = (stageCode) =>
   SISTEM_STAGES.find((s) => s.code === stageCode) || SISTEM_STAGES[0];
+
+function PlaybookLink() {
+  return (
+    <a href="https://mranti-sistem.shaarialwi.workers.dev/" target="_blank" rel="noopener noreferrer"
+       aria-label="Open Mission Playbook in a new tab" title="Mission Playbook · Opens in a new tab"
+       className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2">
+      <BookOpen size={15} aria-hidden="true" /> Mission Playbook <ExternalLink size={13} aria-hidden="true" />
+    </a>
+  );
+}
 
 export default function App() {
   const [signedInEmail, setSignedInEmail] = useState('');
@@ -474,7 +486,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
       {/* TOP NAVIGATION BAR */}
       <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="bg-indigo-600 p-2 rounded-lg shadow-inner flex items-center justify-center">
               <Target className="w-5 h-5 text-white" />
@@ -484,9 +496,7 @@ export default function App() {
                 <span className="font-bold text-base tracking-tight text-white">
                   MRANTI SISTEM
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  Playbook v2
-                </span>
+                <PlaybookLink />
               </div>
               <p className="text-[11px] text-slate-400 hidden sm:block">
                 Mission-Driven Initiatives · Stage-Gate (SG1–SG6), Pod & Revenue Tracker
@@ -649,6 +659,7 @@ export default function App() {
         <button className="w-full bg-indigo-600 rounded-xl text-white font-semibold p-3" onClick={()=>request(null,true)}>Sign in with Google</button>
         <p className="text-xs text-slate-500">Google requests access to your spreadsheets. This app reads and updates the selected workbook. This browser remembers the spreadsheet address after sign-in.</p>
         </>:<p role="status">{syncStatus==='loading'?'Connecting to Google Sheets…':'Saving changes…'}</p>}
+        {syncStatus === 'login' && <PlaybookLink />}
         </section></div>}
     </div>
   );
