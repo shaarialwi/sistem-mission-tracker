@@ -496,14 +496,18 @@ export default function App() {
       .workspace .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#2563eb}
       .workspace .primary{background:#2563eb;color:white;border-radius:13px;font-weight:700;padding:12px 16px;box-shadow:0 7px 18px #2563eb30;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
       .workspace .primary:hover{background:#1d4ed8}
-      .workspace header nav>*{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:16px 3px;color:#475569;font-size:13px;font-weight:700;white-space:nowrap}
-      .workspace header nav>*:hover,.workspace header nav>[aria-current=page]{color:#1d4ed8;border-color:#2563eb}
+      .workspace header nav>*{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:1px solid #d4dfef;border-radius:12px;padding:0 14px;min-height:44px;color:#334155;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 4px #19396908;transition:background .15s,border-color .15s}
+      .workspace header nav>*:hover{color:#1d4ed8;background:#eff6ff;border-color:#93baff}
+      .workspace header nav>[aria-current=page]{color:white;background:#2563eb;border-color:#2563eb;box-shadow:0 4px 10px #2563eb30}
+      .workspace header nav button span{background:#eaf1ff;color:#1d4ed8;padding:1px 6px;border-radius:8px;font-size:11px}
+      .workspace header nav>[aria-current=page] span{background:#ffffff33;color:white}
+      .workspace header nav>*:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
       .workspace header nav a svg:first-child{display:none}
-      @media(max-width:600px){.workspace header nav>*{font-size:11px;padding:10px 0}.workspace header nav a svg{display:none}.workspace header.paper{padding:12px}}
+      @media(max-width:600px){.workspace header nav>*{font-size:11px;padding:7px 4px;white-space:normal;line-height:1.2;gap:3px;flex:1;min-width:0}.workspace header nav a svg{display:none}.workspace header.paper{padding:12px}}
       `}</style>
       <header className="paper xl:sticky top-2 z-30 mx-auto mt-3 flex flex-wrap items-center justify-between gap-3" style={{width:'min(96%,1560px)',paddingBlock:10}}>
         <div className="flex items-center gap-3"><Brand/><Target className="text-blue-600" size={29}/></div>
-        <nav className="flex items-center justify-center gap-3 sm:gap-7 w-full xl:w-auto order-last xl:order-none">
+        <nav className="flex items-center justify-center gap-1.5 sm:gap-2 w-full xl:w-auto order-last xl:order-none">
           <button aria-current={!selectedMission && activeTab==='dashboard'?'page':undefined} onClick={()=>{setActiveTab('dashboard');setSelectedMissionId(null)}}>Dashboard</button>
           <button aria-current={selectedMission || activeTab==='missions'?'page':undefined} onClick={()=>{setActiveTab('missions');setSelectedMissionId(null)}}>Missions &amp; Pods <span className="text-blue-600">{missions.length}</span></button>
           <PlaybookLink/>
