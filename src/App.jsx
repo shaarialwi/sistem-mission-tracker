@@ -30,46 +30,6 @@ import {
   Settings,
 } from 'lucide-react';
 
-// --- SISTEM PLAYBOOK ROLES & GOVERNANCE ---
-const USERS = [
-  {
-    id: 'u1',
-    name: 'Dr. Amina Razak',
-    role: 'admin',
-    sistemRole: 'Head of Mission (Steering Committee)',
-    org: 'MRANTI · Chair',
-    avatar: 'AR',
-    color: 'bg-indigo-600',
-  },
-  {
-    id: 'u2',
-    name: 'Hafiz Shamsudin',
-    role: 'user',
-    sistemRole: 'Pilot Design Lead (Working Group)',
-    org: 'MRANTI Mission Team',
-    avatar: 'HS',
-    color: 'bg-emerald-600',
-  },
-  {
-    id: 'u3',
-    name: 'Mei Ling Tan',
-    role: 'user',
-    sistemRole: 'Evidence & Measurement Lead',
-    org: 'MRANTI Analytics',
-    avatar: 'MT',
-    color: 'bg-amber-600',
-  },
-  {
-    id: 'u4',
-    name: 'Dato’ Azlan Karim',
-    role: 'user',
-    sistemRole: 'Pod Delivery & Anchor Rep',
-    org: 'Private Sector Anchor',
-    avatar: 'AK',
-    color: 'bg-sky-600',
-  },
-];
-
 // --- SISTEM 6 STAGES & 6 STAGE-GATES (SG1 - SG6) ---
 const SISTEM_STAGES = [
   {
@@ -164,7 +124,7 @@ const getStageInfo = (stageCode) =>
   SISTEM_STAGES.find((s) => s.code === stageCode) || SISTEM_STAGES[0];
 
 export default function App() {
-  const [currentUserId, setCurrentUserId] = useState('u1');
+  const [signedInEmail, setSignedInEmail] = useState('');
   const [missions,setMissions]=useState([]);
   const [syncStatus,setSyncStatus]=useState('login');
   const client='1068242884929-iaf5eln4l6o8ccl8ag0bpssl20s3gnqd.apps.googleusercontent.com';
@@ -190,6 +150,7 @@ export default function App() {
       }
       busy.current=false;
       version.current=data.version;
+      setSignedInEmail(data.email);
       setMissions(data.missions);
       setSyncStatus('synced');
     } catch(e){fail(e)}
@@ -206,11 +167,7 @@ export default function App() {
   const [stageFilter, setStageFilter] = useState('ALL');
   const [isNewMissionModalOpen, setIsNewMissionModalOpen] = useState(false);
 
-  const currentUser = useMemo(
-    () => USERS.find((u) => u.id === currentUserId) || USERS[0],
-    [currentUserId]
-  );
-  const isAdmin = currentUser.role === 'admin';
+  const hasSession = Boolean(signedInEmail);
 
   const selectedMission = useMemo(
     () => missions.find((m) => m.id === selectedMissionId) || null,
@@ -283,7 +240,7 @@ export default function App() {
 
   const canModifyMission = (mission) => {
     if (!mission) return false;
-    if (isAdmin) return true;
+    if (hasSession) return true;
     return mission.stage !== 'CLOSED';
   };
 
@@ -293,7 +250,7 @@ export default function App() {
       id: `m-${Date.now()}`,
       code: `MDI-${newMissionData.track}-0${missions.length + 1}`,
       ...newMissionData,
-      ownerId: currentUser.id,
+      ownerId: signedInEmail,
       stage: 'S1',
       gateStatus: 'Drafting SG1 Submission',
       currentMetricProgress: 5,
@@ -317,7 +274,7 @@ export default function App() {
           gate: currentStageObj.gate,
           decision,
           date: new Date().toISOString().split('T')[0],
-          by: currentUser.name,
+          by: signedInEmail,
           note: note || `${decision} at ${currentStageObj.gate}`,
         };
         const nextStage = decision === 'Approved' ? targetStage : m.stage;
@@ -336,7 +293,7 @@ export default function App() {
   };
 
   const handleReopenMission = (missionId) => {
-    if (!isAdmin) return;
+    if (!hasSession) return;
     updateMissionsAndSync((prev) =>
       prev.map((m) =>
         m.id === missionId
@@ -350,7 +307,7 @@ export default function App() {
                   gate: 'SG6',
                   decision: 'Reopened',
                   date: new Date().toISOString().split('T')[0],
-                  by: currentUser.name,
+                  by: signedInEmail,
                   note: 'Mission reopened for post-scale review.',
                 },
               ],
@@ -361,7 +318,7 @@ export default function App() {
   };
 
   const handleDeleteMission = (missionId) => {
-    if (!isAdmin) return;
+    if (!hasSession) return;
     updateMissionsAndSync((prev) => prev.filter((m) => m.id !== missionId));
     if (selectedMissionId === missionId) setSelectedMissionId(null);
   };
@@ -572,7 +529,7 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <button onClick={()=>{disconnect();location.reload()}} className="text-xs font-semibold text-slate-600">Disconnect</button>
+            <button onClick={()=>{disconnect();location.reload()}} className="text-xs font-semibold text-slate-200 hover:text-white">Disconnect</button>
             <button
               onClick={() => request()}
               title={syncError || 'Reload from Google Sheets'}
@@ -606,33 +563,13 @@ export default function App() {
               </span>
             </button>
 
-            <div className="hidden md:flex flex-col items-end">
-              <div className="flex items-center gap-1.5">
-                {isAdmin ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full">
-                    <ShieldCheck className="w-3 h-3" /> Steering Committee
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full">
-                    <UserCheck className="w-3 h-3" /> Working Group / Delivery
-                  </span>
-                )}
+            {signedInEmail && (
+              <div className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2" title={signedInEmail}>
+                <UserCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+                <span className="max-w-[160px] truncate text-xs font-medium text-white sm:max-w-[240px]">{signedInEmail}</span>
               </div>
-              <span className="text-[10px] text-slate-400 mt-0.5">{currentUser.sistemRole}</span>
-            </div>
+            )}
 
-            <select
-              aria-label="Switch Governance Role"
-              value={currentUserId}
-              onChange={(e) => setCurrentUserId(e.target.value)}
-              className="bg-slate-800 border border-slate-700 text-white text-xs sm:text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
-            >
-              {USERS.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name} ({u.role === 'admin' ? 'Admin' : 'Lead'})
-                </option>
-              ))}
-            </select>
           </div>
         </div>
       </header>
@@ -642,8 +579,8 @@ export default function App() {
         {selectedMission ? (
           <MissionDetailView
             mission={selectedMission}
-            currentUser={currentUser}
-            isAdmin={isAdmin}
+            
+            hasSession={hasSession}
             canEdit={canModifyMission(selectedMission)}
             onBack={() => setSelectedMissionId(null)}
             onStageGateAction={(targetStage, decision, note) =>
@@ -683,7 +620,7 @@ export default function App() {
             setTrackFilter={setTrackFilter}
             stageFilter={stageFilter}
             setStageFilter={setStageFilter}
-            isAdmin={isAdmin}
+            hasSession={hasSession}
             onSelectMission={(id) => setSelectedMissionId(id)}
             onOpenNewModal={() => setIsNewMissionModalOpen(true)}
             onDeleteMission={handleDeleteMission}
@@ -1020,7 +957,7 @@ function MissionDirectoryView({
   setTrackFilter,
   stageFilter,
   setStageFilter,
-  isAdmin,
+  hasSession,
   onSelectMission,
   onOpenNewModal,
   onDeleteMission,
@@ -1170,10 +1107,10 @@ function MissionDirectoryView({
                           >
                             Manage
                           </button>
-                          {isAdmin && (
+                          {hasSession && (
                             <button
                               onClick={() => onDeleteMission(mission.id)}
-                              title="Delete Mission (Steering Committee Only)"
+                              title="Delete Mission"
                               className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1198,8 +1135,8 @@ function MissionDirectoryView({
 // ============================================================================
 function MissionDetailView({
   mission,
-  currentUser,
-  isAdmin,
+
+  hasSession,
   canEdit,
   onBack,
   onStageGateAction,
@@ -1402,16 +1339,16 @@ function MissionDetailView({
         </button>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {isClosed && isAdmin && (
+          {isClosed && hasSession && (
             <button
               onClick={onReopenMission}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 rounded-xl transition-colors cursor-pointer"
             >
               <Unlock className="w-3.5 h-3.5" />
-              <span>Reopen Mission (Admin)</span>
+              <span>Reopen Mission</span>
             </button>
           )}
-          {isAdmin && (
+          {hasSession && (
             <button
               onClick={onDeleteMission}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer"
@@ -1706,7 +1643,7 @@ function MissionDetailView({
               </div>
             ) : (
               mission.pods.map((pod) => {
-                const canVerifyEvidence = canEdit && currentUser.id !== 'u4';
+                const canVerifyEvidence = canEdit;
                 const podActualRev = Number(pod.actualRevenue) || 0;
                 const podTargetRevVal = Number(pod.targetRevenue) || 0;
                 const podActualCostVal = Number(pod.actualCost) || 0;
@@ -2673,7 +2610,6 @@ function NewMissionModal({ onClose, onCreate }) {
     </div>
   );
 }
-
 
 // ============================================================================
 // 5. GOOGLE SHEETS BACKEND CONNECTION MODAL
