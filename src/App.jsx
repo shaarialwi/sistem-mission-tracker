@@ -644,12 +644,12 @@ function MissionControlDashboard({
             <div className="mt-5 flex justify-between text-xs"><a className="font-bold text-blue-600" href="#portfolio">Show details ↓</a><span className="text-slate-500">{note}</span></div>
           </section>)}
       </div>
-      <div className="grid xl:grid-cols-[2.2fr_1fr] gap-5">
+      <div className="grid grid-cols-1 gap-5">
         <section className="paper">
           <p className="eyebrow">Stage gates · SG1–SG6</p>
           <h2 className="text-xl font-extrabold mt-1 tracking-tight">Mission pipeline</h2>
           <p className="text-sm text-slate-500 mt-1 mb-5">Select a mission to review its progress and gate decisions.</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div role="region" aria-label="Mission pipeline stages" tabIndex={0} className="grid gap-3 overflow-x-auto pb-2" style={{gridTemplateColumns:"repeat(7,minmax(132px,1fr))"}}>
           {SISTEM_STAGES.map(st=>{
             const group=missions.filter(m=>m.stage===st.code);
             return <div key={st.code} className={'border rounded-2xl p-3 min-h-28 '+(group.length?'border-blue-200 bg-blue-50/50':'border-slate-200')}>
@@ -658,15 +658,14 @@ function MissionControlDashboard({
               {group.map(m=><button key={m.id} title={m.name} onClick={()=>onSelectMission(m.id)} className="block text-xs text-blue-700 font-bold mt-2 text-left hover:underline break-all">{m.code || m.name} ↗</button>)}
             </div>
           })}
-          <button className="rounded-2xl border border-dashed border-blue-300 bg-blue-50 text-blue-700 font-bold text-sm min-h-28 hover:bg-blue-100" onClick={onOpenNewModal}>+ New mission</button>
           </div>
         </section>
         <section className="paper">
           <p className="eyebrow">Financial overview</p>
           <h2 className="text-xl font-extrabold mt-1 tracking-tight">Budget &amp; returns</h2>
-          <div className="mt-3 divide-y divide-slate-100">
-          {[['Total budget',stats.totalBudget],['Actual spend',stats.totalActualCost],['Anchor co-investment ('+coInvestRatio+'%)',stats.anchorCoInvest],['Pod revenue',stats.totalActualRevenue],['Net return',netPortfolioMargin]].map(([label,value])=>
-            <div key={label} className="flex flex-wrap items-center justify-between gap-2 py-3.5 text-sm"><span className="text-slate-600">{label}</span><b className={label==='Net return'?(value<0?'text-red-600':'text-emerald-700'):''}>{formatCurrency(value)}</b></div>)}
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {[[ 'Total budget',stats.totalBudget],['Actual spend',stats.totalActualCost],['Anchor co-investment ('+coInvestRatio+'%)',stats.anchorCoInvest],['Pod revenue',stats.totalActualRevenue],['Net return',netPortfolioMargin]].map(([label,value])=>
+            <div key={label} className="flex flex-col gap-2 rounded-xl bg-slate-50 p-3 text-sm"><span className="text-slate-600">{label}</span><b className={label==='Net return'?(value<0?'text-red-600':'text-emerald-700'):''}>{formatCurrency(value)}</b></div>)}
           </div>
         </section>
       </div>
