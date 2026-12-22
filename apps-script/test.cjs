@@ -1,0 +1,21 @@
+let headers,rows;
+const assert=require('node:assert/strict'),fs=require('fs');
+const Utilities={getUuid:()=>'uuid',base64Encode:x=>x,computeDigest:(t,x)=>x,DigestAlgorithm:{},Charset:{}};
+const Session={getEffectiveUser:()=>({getEmail:()=>'test@mranti.my'}),getActiveUser:()=>({getEmail:()=>'test@mranti.my'})},PropertiesService={getScriptProperties:()=>({getProperty:()=>'test'})};
+const SpreadsheetApp={openById:()=>({getSheetByName:name=>({getSheetId:()=>name,getDataRange:()=>({getValues:()=>[headers[name],...rows[name]],getFormulas:()=>[[],[]]})})})};
+const LockService={getScriptLock:()=>({waitLock(){},releaseLock(){}})};
+eval(fs.readFileSync('Code.gs','utf8')+`
+headers=HEADERS, rows={Missions:[['m1','A','Test mission','NMI','A','B','C','Metric',0,100,42,'Info','u1','S1','Draft',1000,'2026-01-01','2026-12-31']],Pods:[],Costs:[],Revenues:[],GateLog:[]};
+const start=loadPortfolio(), m=start.missions;
+fs.writeFileSync('mock.json',JSON.stringify(start));
+assert.equal(changes_(snapshot_(),m).length,0);
+m[0].currentMetricProgress=49;
+const q=changes_(snapshot_(),m);
+assert.equal(q.length,1);
+assert.deepEqual(q[0].updateCells.start,{sheetId:'Missions',rowIndex:1,columnIndex:10});
+assert.throws(()=>savePortfolio('stale',JSON.stringify(m)),/Another update/);
+assert.throws(()=>changes_(snapshot_(),[]));
+m[0].gateLog.push({gate:'SG1'});
+assert.equal(changes_(snapshot_(),m)[1].appendCells.sheetId,'GateLog');
+console.log('backend tests passed');
+`);
