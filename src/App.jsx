@@ -1,3 +1,4 @@
+import {connect, disconnect, prepareGoogle, sync} from './sheets.mjs';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   LayoutDashboard,
@@ -28,10 +29,6 @@ import {
   CloudOff,
   Settings,
 } from 'lucide-react';
-
-// --- GOOGLE SHEETS APPS SCRIPT ENDPOINT ---
-// Paste your deployed Google Apps Script Web App URL below (or configure it live in the UI):
-const DEFAULT_SHEETS_WEBAPP_URL = 'https://script.google.com/a/macros/mranti.my/s/AKfycbxRDbIpfSBfabZF4NFOVgzsyBkRc2p8TC6jKXFOwmQvPwGqZwQA86BqtX-ZCFgE3vg/exec';
 
 // --- SISTEM PLAYBOOK ROLES & GOVERNANCE ---
 const USERS = [
@@ -156,246 +153,6 @@ const REVENUE_STREAMS = [
   'IP Spin-Off / Joint Venture',
 ];
 
-const INITIAL_MISSIONS = [
-  {
-    id: 'm1',
-    code: 'MDI-NMI-01',
-    name: 'Healthy Ageing & Preventive Care Systems',
-    track: 'NMI',
-    missionOwner: 'Ministry of Health (MOH)',
-    missionDriver: 'KPJ Healthcare & Sunway Medical Consortium',
-    orchestrator: 'MRANTI',
-    headlineMetric: 'Reduce pre-frailty prevalence in target cohorts',
-    baselineValue: '60% Baseline',
-    targetValue: '< 50% by 2030',
-    currentMetricProgress: 42,
-    description:
-      'First flagship NMI mission under SISTEM. Establishing preventative continuity and age-resilient care through 5 live sandbox pods ahead of National Science Council (NSC) institutionalisation.',
-    ownerId: 'u2',
-    stage: 'S5',
-    gateStatus: 'SG4 Approved · SG5 Evidence Review',
-    budget: 2500000,
-    startDate: '2026-01-15',
-    endDate: '2026-12-15',
-    gateLog: [
-      { gate: 'SG1', decision: 'Approved', date: '2026-01-20', by: 'Dr. Amina Razak', note: 'Aligned with RMK-13 & ASM MDI priority.' },
-      { gate: 'SG2', decision: 'Approved', date: '2026-02-10', by: 'Dr. Amina Razak', note: 'MOH endorsed Charter & pre-frailty headline metric.' },
-      { gate: 'SG3', decision: 'Approved', date: '2026-03-05', by: 'Dr. Amina Razak', note: 'Anchor commitment ledger signed (RM 1.1M private match).' },
-      { gate: 'SG4', decision: 'Approved', date: '2026-04-12', by: 'Dr. Amina Razak', note: '5 Pods matched and cleared for clinical sandbox.' },
-    ],
-    pods: [
-      {
-        id: 'pod1',
-        code: 'POD-01',
-        name: 'Community-Empowered Screening',
-        hypothesis: 'Community screening detects NCD risk earlier and reduces late-stage complications.',
-        status: 'Validating',
-        progress: 75,
-        estimatedCost: 480000,
-        actualCost: 415000,
-        targetRevenue: 650000,
-        actualRevenue: 520000,
-        evidenceVerified: true,
-      },
-      {
-        id: 'pod2',
-        code: 'POD-02',
-        name: 'Preventive Genomics',
-        hypothesis: 'Affordable genomic screening identifies chronic disease risk to guide preventive care.',
-        status: 'Validating',
-        progress: 60,
-        estimatedCost: 620000,
-        actualCost: 540000,
-        targetRevenue: 900000,
-        actualRevenue: 410000,
-        evidenceVerified: false,
-      },
-      {
-        id: 'pod3',
-        code: 'POD-03',
-        name: 'Post-Discharge Care & Remote Monitoring',
-        hypothesis: 'Remote monitoring after discharge improves adherence and cuts 30-day readmissions.',
-        status: 'Validating',
-        progress: 82,
-        estimatedCost: 550000,
-        actualCost: 495000,
-        targetRevenue: 850000,
-        actualRevenue: 780000,
-        evidenceVerified: true,
-      },
-      {
-        id: 'pod4',
-        code: 'POD-04',
-        name: 'Targeted Screening & Primary Intervention',
-        hypothesis: 'Targeted primary-care interventions shift spend from acute treatment to prevention.',
-        status: 'Validating',
-        progress: 50,
-        estimatedCost: 420000,
-        actualCost: 310000,
-        targetRevenue: 500000,
-        actualRevenue: 240000,
-        evidenceVerified: false,
-      },
-      {
-        id: 'pod5',
-        code: 'POD-05',
-        name: 'Community & Home-Based Care',
-        hypothesis: 'Tech-enabled home care reduces avoidable hospital visits and supports independent living.',
-        status: 'Validating',
-        progress: 68,
-        estimatedCost: 430000,
-        actualCost: 365000,
-        targetRevenue: 600000,
-        actualRevenue: 465000,
-        evidenceVerified: true,
-      },
-    ],
-    costs: [
-      { id: 'c1', podId: 'pod1', title: 'Mobile Biomarker & Point-of-Care Kits', source: 'MRANTI Mission Grant', amount: 245000, date: '2026-04-20' },
-      { id: 'c2', podId: 'pod1', title: 'Community Nurse Field Deployment', source: 'Anchor Co-Investment', amount: 170000, date: '2026-05-12' },
-      { id: 'c3', podId: 'pod2', title: 'Sequencing Lab Batch Run (500 Pax)', source: 'R&D / TTO Transfer', amount: 540000, date: '2026-06-02' },
-      { id: 'c4', podId: 'pod3', title: 'Wearable Telemetry & Clinical Dashboard', source: 'Anchor Co-Investment', amount: 495000, date: '2026-06-18' },
-      { id: 'c5', podId: 'pod4', title: 'Primary Care Triage Integration', source: 'Ministry Allocation', amount: 310000, date: '2026-07-08' },
-      { id: 'c6', podId: 'pod5', title: 'Home Care Dispatch & Sensor Trial', source: 'Sandbox & Regulatory', amount: 365000, date: '2026-08-01' },
-    ],
-    revenues: [
-      { id: 'r1', podId: 'pod1', title: 'KPJ Corporate Wellness Screening Package', stream: 'Anchor Off-Take / Procurement', amount: 520000, date: '2026-06-15' },
-      { id: 'r2', podId: 'pod2', title: 'Preventive Genetic Panel Subscriptions', stream: 'Pilot Service & SaaS Fees', amount: 410000, date: '2026-07-10' },
-      { id: 'r3', podId: 'pod3', title: 'Sunway Post-Discharge Telemetry Contract', stream: 'Anchor Off-Take / Procurement', amount: 780000, date: '2026-07-28' },
-      { id: 'r4', podId: 'pod4', title: 'GP Clinic Risk Triage Licensing', stream: 'Commercial Licensing & Royalties', amount: 240000, date: '2026-08-12' },
-      { id: 'r5', podId: 'pod5', title: 'Managed Home Nursing & Sensor Subscriptions', stream: 'Pilot Service & SaaS Fees', amount: 465000, date: '2026-08-25' },
-    ],
-  },
-  {
-    id: 'm2',
-    code: 'MDI-IMI-02',
-    name: 'Smart Agri-Commodity Yield & Traceability',
-    track: 'IMI',
-    missionOwner: 'Sime Darby & Palm Consortium (Industry Anchor)',
-    missionDriver: 'AgriTech Startup & Drone Cluster',
-    orchestrator: 'MRANTI (Endorsed by KPK)',
-    headlineMetric: 'Increase smallholder fresh fruit bunch yield & EUDR compliance',
-    baselineValue: '17.2 t/ha · 22% Traceable',
-    targetValue: '21.5 t/ha · 100% Traceable',
-    currentMetricProgress: 28,
-    description:
-      'Industry-led mission capturing global export compliance and precision agronomy value chains through autonomous spraying and digital passport pods.',
-    ownerId: 'u4',
-    stage: 'S3',
-    gateStatus: 'SG2 Approved · Preparing SG3 Anchor Ledger',
-    budget: 1800000,
-    startDate: '2026-03-01',
-    endDate: '2027-02-28',
-    gateLog: [
-      { gate: 'SG1', decision: 'Approved', date: '2026-03-10', by: 'Dr. Amina Razak', note: 'Strong export demand & industry anchor appetite.' },
-      { gate: 'SG2', decision: 'Approved', date: '2026-04-02', by: 'Dr. Amina Razak', note: 'Ministry of Plantation & Commodities endorsement letter secured.' },
-    ],
-    pods: [
-      {
-        id: 'pod201',
-        code: 'POD-A1',
-        name: 'Autonomous Precision Spraying',
-        hypothesis: 'Swarm drone application cuts fertiliser wastage by 30% on hilly terrain.',
-        status: 'Design',
-        progress: 40,
-        estimatedCost: 900000,
-        actualCost: 340000,
-        targetRevenue: 1200000,
-        actualRevenue: 280000,
-        evidenceVerified: false,
-      },
-      {
-        id: 'pod202',
-        code: 'POD-A2',
-        name: 'Blockchain EUDR Origin Ledger',
-        hypothesis: 'Farm-to-mill geolocation ledger satisfies EU deforestation-free audit rules.',
-        status: 'Design',
-        progress: 30,
-        estimatedCost: 900000,
-        actualCost: 210000,
-        targetRevenue: 1100000,
-        actualRevenue: 195000,
-        evidenceVerified: false,
-      },
-    ],
-    costs: [
-      { id: 'c201', podId: 'pod201', title: 'BVLOS Sandbox Flight Permits & Airspace', source: 'Sandbox & Regulatory', amount: 140000, date: '2026-04-15' },
-      { id: 'c202', podId: 'pod201', title: 'Heavy-Lift Agras Drone Fleet Lease', source: 'Anchor Co-Investment', amount: 200000, date: '2026-05-03' },
-      { id: 'c203', podId: 'pod202', title: 'Satellite Polygon Mapping Engine', source: 'MRANTI Mission Grant', amount: 210000, date: '2026-05-22' },
-    ],
-    revenues: [
-      { id: 'r201', podId: 'pod201', title: 'Estate Hectare Spraying Pilot Retainer', stream: 'Pilot Service & SaaS Fees', amount: 280000, date: '2026-06-10' },
-      { id: 'r202', podId: 'pod202', title: 'Mill Traceability API Onboarding Fee', stream: 'Commercial Licensing & Royalties', amount: 195000, date: '2026-06-28' },
-    ],
-  },
-  {
-    id: 'm3',
-    code: 'MDI-NMI-03',
-    name: 'Autonomous Grid Micro-Storage & EV V2G',
-    track: 'NMI',
-    missionOwner: 'Ministry of Energy Transition (PETRA)',
-    missionDriver: 'TNB & Local Battery OEMs',
-    orchestrator: 'MRANTI',
-    headlineMetric: 'Peak-load shaving across industrial parks via second-life EV batteries',
-    baselineValue: '0 MWh Distributed BESS',
-    targetValue: '50 MWh Deployed Across 5 Parks',
-    currentMetricProgress: 100,
-    description:
-      'Completed sandbox validation at MRANTI Park; commercial procurement contracts signed with 3 industrial estates and handed over for national replication.',
-    ownerId: 'u3',
-    stage: 'CLOSED',
-    gateStatus: 'SG6 Passed · Mission Institutionalised',
-    budget: 1450000,
-    startDate: '2025-02-01',
-    endDate: '2026-01-30',
-    gateLog: [
-      { gate: 'SG1', decision: 'Approved', date: '2025-02-12', by: 'Dr. Amina Razak', note: 'NETR grid resilience priority.' },
-      { gate: 'SG2', decision: 'Approved', date: '2025-03-01', by: 'Dr. Amina Razak', note: 'PETRA charter signed.' },
-      { gate: 'SG3', decision: 'Approved', date: '2025-04-10', by: 'Dr. Amina Razak', note: 'TNB off-take agreement committed.' },
-      { gate: 'SG4', decision: 'Approved', date: '2025-05-15', by: 'Dr. Amina Razak', note: '2 battery chemistry pods selected.' },
-      { gate: 'SG5', decision: 'Approved', date: '2025-10-20', by: 'Dr. Amina Razak', note: '99.4% uptime & 18% peak tariff savings verified.' },
-      { gate: 'SG6', decision: 'Approved', date: '2026-01-25', by: 'Dr. Amina Razak', note: 'Commercial rollout live; mission closed.' },
-    ],
-    pods: [
-      {
-        id: 'pod301',
-        code: 'POD-E1',
-        name: 'MRANTI Park V2G Microgrid',
-        hypothesis: 'Bidirectional chargers stabilize campus peak demand during afternoon surges.',
-        status: 'Scaled',
-        progress: 100,
-        estimatedCost: 850000,
-        actualCost: 820000,
-        targetRevenue: 1400000,
-        actualRevenue: 1580000,
-        evidenceVerified: true,
-      },
-      {
-        id: 'pod302',
-        code: 'POD-E2',
-        name: 'Second-Life LFP Containerised BESS',
-        hypothesis: 'Repurposed EV packs deliver 4-hour industrial backup at 40% lower CAPEX.',
-        status: 'Scaled',
-        progress: 100,
-        estimatedCost: 600000,
-        actualCost: 590000,
-        targetRevenue: 1100000,
-        actualRevenue: 1240000,
-        evidenceVerified: true,
-      },
-    ],
-    costs: [
-      { id: 'c301', podId: 'pod301', title: 'Bidirectional Inverter Hardware', source: 'Anchor Co-Investment', amount: 520000, date: '2025-06-10' },
-      { id: 'c302', podId: 'pod301', title: 'Energy Commission Sandbox Exemption', source: 'Sandbox & Regulatory', amount: 300000, date: '2025-07-14' },
-      { id: 'c303', podId: 'pod302', title: 'Battery Cell Grading & BMS Integration', source: 'MRANTI Mission Grant', amount: 590000, date: '2025-08-29' },
-    ],
-    revenues: [
-      { id: 'r301', podId: 'pod301', title: 'TNB Ancillary Grid Services Off-Take', stream: 'Anchor Off-Take / Procurement', amount: 1580000, date: '2025-12-05' },
-      { id: 'r302', podId: 'pod302', title: 'Industrial Estate BESS Unit Sales (3 Parks)', stream: 'Export / B2B Sales', amount: 1240000, date: '2026-01-15' },
-    ],
-  },
-];
-
 const formatCurrency = (val) =>
   new Intl.NumberFormat('en-MY', {
     style: 'currency',
@@ -408,78 +165,41 @@ const getStageInfo = (stageCode) =>
 
 export default function App() {
   const [currentUserId, setCurrentUserId] = useState('u1');
-  const [missions, setMissions] = useState(INITIAL_MISSIONS);
-  const [sheetsUrl, setSheetsUrl] = useState(
-    () => localStorage.getItem('sistem_sheets_url') || DEFAULT_SHEETS_WEBAPP_URL
-  );
-  const [syncStatus, setSyncStatus] = useState('local'); // 'local' | 'loading' | 'syncing' | 'synced' | 'error'
-  const [syncError, setSyncError] = useState('');
-  const [isSheetsModalOpen, setIsSheetsModalOpen] = useState(false);
-
-  const fetchFromGoogleSheets = useCallback(async (targetUrl) => {
-    const url = (targetUrl ?? sheetsUrl).trim();
-    if (!url) {
-      setSyncStatus('local');
-      return;
-    }
-    setSyncStatus('loading');
+  const [missions,setMissions]=useState([]);
+  const [syncStatus,setSyncStatus]=useState('login');
+  const [client,setClient]=useState(()=>localStorage.getItem('sistem.client')||import.meta.env.VITE_GOOGLE_CLIENT_ID||'');
+  const [book,setBook]=useState(()=>localStorage.getItem('sistem.book')||import.meta.env.VITE_SHEET_ID||'');
+  const [syncError,setSyncError]=useState('');
+  const version=React.useRef(null);
+  const busy=React.useRef(false);
+  async function request(next,login=false){
+    if(busy.current) return;
+    busy.current=true;
     setSyncError('');
-    try {
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data.status === 'ok' && Array.isArray(data.missions)) {
-        if (data.missions.length > 0) {
-          setMissions(data.missions);
-        }
-        setSyncStatus('synced');
-      } else {
-        setSyncStatus('error');
-        setSyncError(data.message || 'Invalid response from Apps Script');
-      }
-    } catch (err) {
+    setSyncStatus(next?'syncing':'loading');
+    const fail=e=>{
+      busy.current=false;
+      version.current=null;
+      setSyncError(e.message || 'Unable to verify the sheet. Reload before editing.');
       setSyncStatus('error');
-      setSyncError('Could not reach Google Sheets Web App URL');
-    }
-  }, [sheetsUrl]);
-
-  useEffect(() => {
-    if (sheetsUrl) {
-      fetchFromGoogleSheets(sheetsUrl);
-    }
-  }, [sheetsUrl, fetchFromGoogleSheets]);
-
-  const updateMissionsAndSync = useCallback(
-    (updater) => {
-      setMissions((prev) => {
-        const nextMissions = typeof updater === 'function' ? updater(prev) : updater;
-        const url = sheetsUrl.trim();
-        if (url) {
-          setSyncStatus('syncing');
-          fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'syncAll', missions: nextMissions }),
-          })
-            .then((r) => r.json())
-            .then((res) => {
-              if (res.status === 'ok') {
-                setSyncStatus('synced');
-                setSyncError('');
-              } else {
-                setSyncStatus('error');
-                setSyncError(res.message || 'Sync error');
-              }
-            })
-            .catch(() => {
-              setSyncStatus('error');
-              setSyncError('Failed to save to Google Sheets');
-            });
-        }
-        return nextMissions;
-      });
-    },
-    [sheetsUrl]
-  );
+    };
+    try {
+      const data=login?await connect(client,book):await sync(version.current,next);
+      if(login){
+        localStorage.setItem('sistem.client',client.trim());
+        localStorage.setItem('sistem.book',book.trim());
+      }
+      busy.current=false;
+      version.current=data.version;
+      setMissions(data.missions);
+      setSyncStatus('synced');
+    } catch(e){fail(e)}
+  }
+  useEffect(()=>{prepareGoogle()},[]);
+  function updateMissionsAndSync(updater){
+    if(!version.current || busy.current) return;
+    request(typeof updater==='function'?updater(missions):updater);
+  }
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedMissionId, setSelectedMissionId] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -853,9 +573,10 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <button onClick={()=>{disconnect();location.reload()}} className="text-xs font-semibold text-slate-600">Disconnect</button>
             <button
-              onClick={() => setIsSheetsModalOpen(true)}
-              title={syncError || 'Configure Google Sheets Backend'}
+              onClick={() => request()}
+              title={syncError || 'Reload from Google Sheets'}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                 syncStatus === 'synced'
                   ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25'
@@ -978,27 +699,22 @@ export default function App() {
         />
       )}
 
-      {isSheetsModalOpen && (
-        <GoogleSheetsConfigModal
-          sheetsUrl={sheetsUrl}
-          syncStatus={syncStatus}
-          syncError={syncError}
-          onSaveUrl={(newUrl) => {
-            const trimmed = newUrl.trim();
-            setSheetsUrl(trimmed);
-            if (trimmed) {
-              localStorage.setItem('sistem_sheets_url', trimmed);
-              fetchFromGoogleSheets(trimmed);
-            } else {
-              localStorage.removeItem('sistem_sheets_url');
-              setSyncStatus('local');
-            }
-          }}
-          onPullNow={() => fetchFromGoogleSheets(sheetsUrl)}
-          onPushNow={() => updateMissionsAndSync((prev) => [...prev])}
-          onClose={() => setIsSheetsModalOpen(false)}
-        />
-      )}
+      {syncStatus!=='synced' && <div style={{position:'fixed',inset:0,zIndex:9999,background:'#111b36',display:'grid',placeItems:'center',overflow:'auto',padding:16}}>
+        <section className="bg-white rounded-3xl p-8 shadow-xl w-full max-w-md space-y-4">
+        <div className="font-bold text-indigo-700 tracking-widest text-xs">MRANTI · SISTEM</div>
+        <h1 className="text-2xl font-bold">Mission &amp; Pod Tracker</h1>
+        {['login','error'].includes(syncStatus)?<>
+        <p className="text-sm text-slate-600">Use your MRANTI Google account. Spreadsheet sharing determines who can read or edit.</p>
+        <details open={!localStorage.getItem('sistem.client') || !!syncError}>
+        <summary className="cursor-pointer font-semibold text-sm">Connection settings</summary>
+        <label className="block text-sm mt-3">Google OAuth Web client ID<input className="w-full rounded-lg border p-2" value={client} placeholder="…apps.googleusercontent.com" onChange={e=>setClient(e.target.value)}/></label>
+        <label className="block text-sm mt-3">Spreadsheet URL or ID<input className="w-full rounded-lg border p-2" value={book} onChange={e=>setBook(e.target.value)}/></label>
+        </details>
+        {syncError && <p role="alert" className="text-sm text-red-700">{syncError} Check the sheet before retrying an edit.</p>}
+        <button className="w-full bg-indigo-600 rounded-xl text-white font-semibold p-3" onClick={()=>request(null,true)}>Sign in with Google</button>
+        <p className="text-xs text-slate-500">Google requests access to your spreadsheets. This app reads and updates the selected workbook. Only connection settings are remembered on this browser.</p>
+        </>:<p role="status">{syncStatus==='loading'?'Connecting to Google Sheets…':'Saving changes…'}</p>}
+        </section></div>}
     </div>
   );
 }
@@ -2964,108 +2680,3 @@ function NewMissionModal({ onClose, onCreate }) {
 // ============================================================================
 // 5. GOOGLE SHEETS BACKEND CONNECTION MODAL
 // ============================================================================
-function GoogleSheetsConfigModal({
-  sheetsUrl,
-  syncStatus,
-  syncError,
-  onSaveUrl,
-  onPullNow,
-  onPushNow,
-  onClose,
-}) {
-  const [inputUrl, setInputUrl] = useState(sheetsUrl || '');
-
-  const handleSave = (e) => {
-    e.preventDefault();
-    onSaveUrl(inputUrl);
-  };
-
-  return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              Google Sheets Live Backend
-            </h2>
-            <p className="text-xs text-slate-500">
-              Connect your deployed Google Apps Script Web App URL for shared team persistence.
-            </p>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <form onSubmit={handleSave} className="space-y-4 text-sm">
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Apps Script Web App URL (ends in /exec)
-            </label>
-            <input
-              type="url"
-              placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-              value={inputUrl}
-              onChange={(e) => setInputUrl(e.target.value)}
-              className="w-full px-3.5 py-2 text-xs font-mono border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-
-          {syncError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
-              {syncError}
-            </div>
-          )}
-
-          {syncStatus === 'synced' && (
-            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
-              Connected and synced with Google Sheets! All mission, pod, cost, revenue, and gate changes auto-save to your sheet.
-            </div>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <div className="flex items-center gap-2">
-              {sheetsUrl && (
-                <>
-                  <button
-                    type="button"
-                    onClick={onPullNow}
-                    className="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl cursor-pointer"
-                  >
-                    Reload from Sheet
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onPushNow}
-                    className="px-3 py-1.5 text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl cursor-pointer"
-                  >
-                    Push Current Data
-                  </button>
-                </>
-              )}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
-              >
-                Close
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm cursor-pointer"
-              >
-                Save & Connect
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
-}
