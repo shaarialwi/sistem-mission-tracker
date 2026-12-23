@@ -1,4 +1,5 @@
-import {connect, disconnect, prepareGoogle, sync} from './sheets.mjs';
+import {disconnect,sync} from './identity.mjs';
+import {Login,Access,EditMission} from './Access.jsx';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   LayoutDashboard,
@@ -144,7 +145,11 @@ export default function App() {
   const [missions,setMissions]=useState([]);
   const [syncStatus,setSyncStatus]=useState('login');
   const client='1068242884929-iaf5eln4l6o8ccl8ag0bpssl20s3gnqd.apps.googleusercontent.com';
-  const [book,setBook]=useState(()=>localStorage.getItem('sistem.book')||'');
+  const [dataView,setView]=useState({role:'',mine:[]})
+  const [mine,setMine]=useState(false)
+  const admin=dataView.role==='Admin'
+  const writable=admin||dataView.role==='Owner'
+  const canModifyMission=m=>admin||(dataView.role==='Owner'&&dataView.mine.includes(String(m.id)))
   const [syncError,setSyncError]=useState('');
   const version=React.useRef(null);
   const busy=React.useRef(false);
@@ -156,14 +161,14 @@ export default function App() {
     const fail=e=>{
       busy.current=false;
       version.current=null;
+      setView({role:"",mine:[]});setSignedInEmail("");setMissions([]);setSelectedMissionId(null);setActiveTab("dashboard");setIsNewMissionModalOpen(false);
       setSyncError(e.message || 'Unable to verify the sheet. Reload before editing.');
       setSyncStatus('error');
     };
     try {
-      const data=login?await connect(client,book):await sync(version.current,next);
-      if(login){
-        localStorage.setItem('sistem.book',book.trim());
-      }
+      const data=await sync(login?null:version.current,next)
+      if(login){setActiveTab('dashboard');setSelectedMissionId(null);setMine(false);setIsNewMissionModalOpen(false)}
+      setView(data)
       busy.current=false;
       version.current=data.version;
       setSignedInEmail(data.email);
@@ -171,7 +176,7 @@ export default function App() {
       setSyncStatus('synced');
     } catch(e){fail(e)}
   }
-  useEffect(()=>{prepareGoogle()},[]);
+
   function updateMissionsAndSync(updater){
     if(!version.current || busy.current) return;
     request(typeof updater==='function'?updater(missions):updater);
@@ -183,7 +188,7 @@ export default function App() {
   const [stageFilter, setStageFilter] = useState('ALL');
   const [isNewMissionModalOpen, setIsNewMissionModalOpen] = useState(false);
 
-  const hasSession = Boolean(signedInEmail);
+
 
   const selectedMission = useMemo(
     () => missions.find((m) => m.id === selectedMissionId) || null,
@@ -254,12 +259,6 @@ export default function App() {
     });
   }, [missions, searchQuery, trackFilter, stageFilter]);
 
-  const canModifyMission = (mission) => {
-    if (!mission) return false;
-    if (hasSession) return true;
-    return mission.stage !== 'CLOSED';
-  };
-
   // --- MUTATIONS ---
   const handleCreateMission = (newMissionData) => {
     const newMission = {
@@ -309,7 +308,7 @@ export default function App() {
   };
 
   const handleReopenMission = (missionId) => {
-    if (!hasSession) return;
+    if (!admin) return;
     updateMissionsAndSync((prev) =>
       prev.map((m) =>
         m.id === missionId
@@ -334,7 +333,7 @@ export default function App() {
   };
 
   const handleDeleteMission = (missionId) => {
-    if (!hasSession) return;
+    if (!missions.some(m=>m.id===missionId&&canModifyMission(m))||!confirm('Delete this mission and its linked records?')) return;
     updateMissionsAndSync((prev) => prev.filter((m) => m.id !== missionId));
     if (selectedMissionId === missionId) setSelectedMissionId(null);
   };
@@ -510,26 +509,28 @@ export default function App() {
         <nav className="flex items-center justify-center gap-1.5 sm:gap-2 w-full xl:w-auto order-last xl:order-none">
           <button aria-current={!selectedMission && activeTab==='dashboard'?'page':undefined} onClick={()=>{setActiveTab('dashboard');setSelectedMissionId(null)}}>Dashboard</button>
           <button aria-current={selectedMission || activeTab==='missions'?'page':undefined} onClick={()=>{setActiveTab('missions');setSelectedMissionId(null)}}>Missions &amp; Pods <span className="text-blue-600">{missions.length}</span></button>
+          {admin&&<button aria-current={activeTab==='users'?'page':undefined} onClick={()=>{setActiveTab('users');setSelectedMissionId(null)}}>User management</button>}
           <PlaybookLink/>
         </nav>
         <div className="flex flex-wrap items-center gap-3">
           <button onClick={()=>request()} title="Reload from Google Sheets" className="text-emerald-700 text-xs flex gap-1 items-center font-semibold"><Cloud size={15}/>Sheets Live</button>
-          <button className="primary" onClick={()=>setIsNewMissionModalOpen(true)}><Plus size={17}/>New mission</button>
+          {writable&&<button className="primary" onClick={()=>setIsNewMissionModalOpen(true)}><Plus size={17}/>New mission</button>}
           {signedInEmail && <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-2 py-1">
             <span className="rounded-lg bg-blue-100 text-blue-600 p-2"><UserCheck size={18}/></span>
             <div><div title={signedInEmail} className="text-xs font-bold truncate max-w-48">{signedInEmail}</div>
-            <button onClick={()=>{disconnect();location.reload()}} className="text-xs text-slate-500 hover:text-blue-700">Disconnect</button></div>
+            <button onClick={()=>{disconnect();location.reload()}} className="text-xs text-slate-500 hover:text-blue-700">{dataView.role} · Disconnect</button></div>
           </div>}
         </div>
       </header>
 
       {/* MAIN CONTENT */}
       <main className="mx-auto flex-1 py-9" style={{width:"min(96%,1560px)"}}>
-        {selectedMission ? (
+         {admin&&activeTab==='users'?<Access key={version.current} data={dataView} save={request}/>:selectedMission ? (<>
+          {canModifyMission(selectedMission)&&<EditMission key={version.current} mission={selectedMission} save={updated=>request(missions.map(m=>m.id===updated.id?updated:m))}/>}
           <MissionDetailView
             mission={selectedMission}
             
-            hasSession={hasSession}
+            hasSession={admin}
             canEdit={canModifyMission(selectedMission)}
             onBack={() => setSelectedMissionId(null)}
             onStageGateAction={(targetStage, decision, note) =>
@@ -550,7 +551,7 @@ export default function App() {
               handleUpdateMetricProgress(selectedMission.id, val)
             }
           />
-        ) : activeTab === 'dashboard' ? (
+        </>) : activeTab === 'dashboard' ? (
           <MissionControlDashboard
             missions={missions}
             stats={portfolioStats}
@@ -561,23 +562,26 @@ export default function App() {
             onOpenNewModal={() => setIsNewMissionModalOpen(true)}
           />
         ) : (
+          <>
+          {dataView.role==='Owner'&&<button className="primary mb-4" onClick={()=>setMine(!mine)}>{mine?'Show all missions':'My missions'}</button>}
           <MissionDirectoryView
-            missions={filteredMissions}
+            missions={mine?filteredMissions.filter(canModifyMission):filteredMissions}
+            canModifyMission={canModifyMission}
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
             trackFilter={trackFilter}
             setTrackFilter={setTrackFilter}
             stageFilter={stageFilter}
             setStageFilter={setStageFilter}
-            hasSession={hasSession}
+            hasSession={writable}
             onSelectMission={(id) => setSelectedMissionId(id)}
             onOpenNewModal={() => setIsNewMissionModalOpen(true)}
             onDeleteMission={handleDeleteMission}
-          />
+          /></>
         )}
       </main>
 
-      {isNewMissionModalOpen && (
+      {writable && isNewMissionModalOpen && (
         <NewMissionModal
           onClose={() => setIsNewMissionModalOpen(false)}
           onCreate={handleCreateMission}
@@ -589,14 +593,9 @@ export default function App() {
         <Brand/><div className="eyebrow">MRANTI SISTEM workspace</div>
         <h1 className="text-2xl font-bold">Mission &amp; Pod Tracker</h1>
         {['login','error'].includes(syncStatus)?<>
-        <p className="text-sm text-slate-600">Use your MRANTI Google account. Spreadsheet sharing determines who can read or edit.</p>
-        <details open={!localStorage.getItem('sistem.book') || !!syncError}>
-        <summary className="cursor-pointer font-semibold text-sm">Connect Google Sheets</summary>
-        <label className="block text-sm mt-3">SISTEM spreadsheet URL or ID<input className="w-full rounded-lg border p-2" value={book} onChange={e=>setBook(e.target.value)}/></label>
-        </details>
+        <p className="text-sm text-slate-600">Use your MRANTI Google account. An active SISTEM role is required.</p>
         {syncError && <p role="alert" className="text-sm text-red-700">{syncError} Check the sheet before retrying an edit.</p>}
-        <button className="w-full primary" onClick={()=>request(null,true)}>Sign in with Google</button>
-        <p className="text-xs text-slate-500">Google requests access to your spreadsheets. This app reads and updates the selected workbook. This browser remembers the spreadsheet address after sign-in.</p>
+        <Login client={client} login={()=>request(null,true)}/>
         </>:<p role="status">{syncStatus==='loading'?'Connecting to Google Sheets…':'Saving changes…'}</p>}
         {syncStatus === 'login' && <PlaybookLink />}
         </section></div>}
@@ -767,7 +766,7 @@ function MissionControlDashboard({
 // ============================================================================
 // 2. MISSIONS DIRECTORY VIEW
 // ============================================================================
-function MissionDirectoryView({
+function MissionDirectoryView({canModifyMission,
   missions,
   searchQuery,
   setSearchQuery,
@@ -789,13 +788,13 @@ function MissionDirectoryView({
             Key in new missions, advance through SG1–SG6 gates, manage pilot pods & commercial revenue, and close institutionalised missions.
           </p>
         </div>
-        <button
+        {hasSession&&<button
           onClick={onOpenNewModal}
           className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Key-In New Mission</span>
-        </button>
+        </button>}
       </div>
 
       {/* Filters */}
@@ -925,7 +924,7 @@ function MissionDirectoryView({
                           >
                             Manage
                           </button>
-                          {hasSession && (
+                          {canModifyMission(mission) && (
                             <button
                               onClick={() => onDeleteMission(mission.id)}
                               title="Delete Mission"
@@ -1166,7 +1165,7 @@ function MissionDetailView({
               <span>Reopen Mission</span>
             </button>
           )}
-          {hasSession && (
+          {canEdit && (
             <button
               onClick={onDeleteMission}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 rounded-xl transition-colors cursor-pointer"
@@ -1505,7 +1504,7 @@ function MissionDetailView({
                           )}
                           {canEdit && (
                             <button
-                              onClick={() => onDeletePod(pod.id)}
+                              onClick={() => confirm("Delete this pod?") && onDeletePod(pod.id)}
                               className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1953,7 +1952,7 @@ function MissionDetailView({
                 This mission has passed all stage-gates (SG1–SG6) and is formally closed and institutionalised.
               </div>
             ) : (
-              <form onSubmit={submitGate} className="space-y-4">
+              !hasSession?<p>Only Admins can record gate decisions.</p>:<form onSubmit={submitGate} className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">
                     Gate Verdict
