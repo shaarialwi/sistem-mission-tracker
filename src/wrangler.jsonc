@@ -1,0 +1,7 @@
+{
+ "name":"sistem-access",
+ "main":"worker.mjs",
+ "compatibility_date":"2025-09-01",
+ "durable_objects":{"bindings":[{"name":"BOOK","class_name":"Workbook"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["Workbook"]}]
+}
