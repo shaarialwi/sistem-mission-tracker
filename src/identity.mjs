@@ -1,6 +1,6 @@
 const endpoint=import.meta.env.VITE_SISTEM_API
 let credential=''
-export function disconnect(){credential='';window.google?.accounts?.id?.disableAutoSelect()}
+export function disconnect(){credential='';window.google?.accounts?.id?.disableAutoSelect();postPlaybook('logout')}
 export function mount(client,element,callback){
  let active=true
  function render(){
@@ -27,3 +27,22 @@ export async function sync(version,next){
  if(!res.ok)throw Error(data.error)
  return data
 }
+
+function postPlaybook(action){
+ const form=document.createElement('form')
+ form.method='POST'
+ form.action='https://mranti-sistem.shaarialwi.workers.dev/'+action
+ if(action==='open'){
+   form.target='_blank'
+   form.rel='noopener'
+   const field=document.createElement('input')
+   field.type='hidden'
+   field.name='credential'
+   field.value=credential
+   form.append(field)
+ }
+ document.body.append(form)
+ form.submit()
+ form.remove()
+}
+export function openPlaybook(){if(credential)postPlaybook('open')}

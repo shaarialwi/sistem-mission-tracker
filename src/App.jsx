@@ -1,4 +1,4 @@
-import {disconnect,sync} from './identity.mjs';
+import {disconnect,sync,openPlaybook} from './identity.mjs';
 import {Login,Access,EditMission} from './Access.jsx';
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
@@ -132,11 +132,11 @@ function Brand(){
 
 function PlaybookLink() {
   return (
-    <a href="https://mranti-sistem.shaarialwi.workers.dev/" target="_blank" rel="noopener noreferrer"
+    <button type="button" onClick={openPlaybook}
        aria-label="Open Mission Playbook in a new tab" title="Mission Playbook · Opens in a new tab"
        className="inline-flex items-center gap-1.5 rounded-lg border border-blue-300 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-blue-800 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2">
       <BookOpen size={15} aria-hidden="true" /> Mission Playbook <ExternalLink size={13} aria-hidden="true" />
-    </a>
+    </button>
   );
 }
 
@@ -510,7 +510,7 @@ export default function App() {
           <button aria-current={!selectedMission && activeTab==='dashboard'?'page':undefined} onClick={()=>{setActiveTab('dashboard');setSelectedMissionId(null)}}>Dashboard</button>
           <button aria-current={selectedMission || activeTab==='missions'?'page':undefined} onClick={()=>{setActiveTab('missions');setSelectedMissionId(null)}}>Missions &amp; Pods <span className="text-blue-600">{missions.length}</span></button>
           {admin&&<button aria-current={activeTab==='users'?'page':undefined} onClick={()=>{setActiveTab('users');setSelectedMissionId(null)}}>User management</button>}
-          <PlaybookLink/>
+          {signedInEmail&&syncStatus==="synced"&&<PlaybookLink/>}
         </nav>
         <div className="flex flex-wrap items-center gap-3">
           <button onClick={()=>request()} title="Reload from Google Sheets" className="text-emerald-700 text-xs flex gap-1 items-center font-semibold"><Cloud size={15}/>Sheets Live</button>
@@ -518,7 +518,7 @@ export default function App() {
           {signedInEmail && <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-2 py-1">
             <span className="rounded-lg bg-blue-100 text-blue-600 p-2"><UserCheck size={18}/></span>
             <div><div title={signedInEmail} className="text-xs font-bold truncate max-w-48">{signedInEmail}</div>
-            <button onClick={()=>{disconnect();location.reload()}} className="text-xs text-slate-500 hover:text-blue-700">{dataView.role} · Disconnect</button></div>
+            <button onClick={disconnect} className="text-xs text-slate-500 hover:text-blue-700">{dataView.role} · Disconnect</button></div>
           </div>}
         </div>
       </header>
@@ -597,7 +597,7 @@ export default function App() {
         {syncError && <p role="alert" className="text-sm text-red-700">{syncError} Check the sheet before retrying an edit.</p>}
         <Login client={client} login={()=>request(null,true)}/>
         </>:<p role="status">{syncStatus==='loading'?'Connecting to Google Sheets…':'Saving changes…'}</p>}
-        {syncStatus === 'login' && <PlaybookLink />}
+
         </section></div>}
     </div>
   );
